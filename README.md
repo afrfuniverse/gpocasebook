@@ -73,7 +73,9 @@ The default shareable HTML export removes named computers, named policies, and r
 
 ## Packaged builds
 
-The [Microsoft Store listing](https://apps.microsoft.com/detail/9N6D294Z5PMZ) is the install channel for the published app. Build outputs such as .exe, .msix, and temporary verification folders are kept out of the source tree. The package workflow is documented in [store/README.md](store/README.md).
+Install [GPOCasebook 0.2.0 free from the Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ) on Windows 11 x64. See the [release notes](docs/Release-notes.md) for what changed.
+
+To build the classic installer or an MSIX locally, see [Run from source](#run-from-source) and the [Store packaging guide](store/README.md).
 
 ## License
 

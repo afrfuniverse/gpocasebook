@@ -7,6 +7,4 @@
 - Archives each available capture and saves a domain scan summary with per-computer outcomes.
 - Continues to open archives from earlier releases and adds a Windows 11 x64 MSIX build for Microsoft Store submission.
 
-Download GPOCasebook-Setup.exe for the classic per-user installation. The
-README explains collection, imports, and archive management.
-[Project README](https://github.com/afrfuniverse/gpocasebook#readme)
+Install [GPOCasebook free from the Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ) on Windows 11 x64. To generate `GPOCasebook-Setup.exe` for classic per-user installation, follow [Run from source](../README.md#run-from-source).

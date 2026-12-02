@@ -1,4 +1,6 @@
-# Microsoft Store submission
+# Microsoft Store packaging
+
+[Install GPOCasebook free from the Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ).
 
 GPOCasebook is a Windows 11 x64 desktop application. Build an MSIX from the
 source folder on Windows with an installed .NET SDK. The script uses the
@@ -6,9 +8,9 @@ Windows packaging API to write the package and check its manifest.
 
 ## Build the submission package
 
-Create an MSIX product in Microsoft Partner Center and reserve the app's
-display name. Open **Product management → Product identity** and copy the
-package Name, Publisher, and PublisherDisplayName exactly as shown.
+For updates, open the existing GPOCasebook product in Microsoft Partner Center.
+Under **Product management → Product identity**, copy the package Name,
+Publisher, and PublisherDisplayName exactly as shown.
 [Microsoft's product identity guide](https://learn.microsoft.com/en-us/windows/apps/publish/view-app-identity-details)
 
 ```powershell
@@ -31,8 +33,8 @@ The Store signs the MSIX it distributes after certification.
 
 1. Upload the MSIX built with your Partner Center identity under **Packages**.
 2. Use [Listing.md](Listing.md) and upload the screenshots from `docs\images`.
-3. Enter the public URL for the repository's `PRIVACY.md` and the Issues page
-   for support. The URLs become available after publishing the source.
+3. Use the public [privacy policy](https://github.com/afrfuniverse/gpocasebook/blob/main/PRIVACY.md)
+   and [Issues page](https://github.com/afrfuniverse/gpocasebook/issues) for the corresponding listing fields.
 4. Complete the pricing, markets, age ratings, and submission fields in
    Partner Center.
 5. Paste [Certification-notes.txt](Certification-notes.txt) into **Notes for

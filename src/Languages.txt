@@ -1,0 +1,167 @@
+Help|راهنما|Yardım|Справка|المساعدة
+About|درباره|Hakkında|О программе|حول
+Domain scan|بررسی دامنه|Etki alanı|Домен|فحص المجال
+Import files|ورود فایل‌ها|İçe aktar|Импорт|استيراد
+Collect this PC|بررسی این رایانه|Bu bilgisayar|Сбор с этого ПК|فحص هذا الجهاز
+Archive|بایگانی|Arşiv|Архив|الأرشيف
+Find a saved capture|جست‌وجو در بایگانی|Arşivde ara|Поиск в архиве|البحث في الأرشيف
+Light mode|زمینهٔ روشن|Açık tema|Светлая тема|المظهر الفاتح
+Dark mode|زمینهٔ تیره|Koyu tema|Тёмная тема|المظهر الداكن
+Refresh archive|به‌روزرسانی بایگانی|Arşivi yenile|Обновить архив|تحديث الأرشيف
+Open archive folder|پوشهٔ بایگانی|Arşiv klasörü|Папка архива|مجلد الأرشيف
+Save to archive|ذخیره در بایگانی|Arşive kaydet|В архив|حفظ في الأرشيف
+In archive|بایگانی شده|Arşivde|В архиве|في الأرشيف
+Export report|خروجی گزارش|Raporu dışa aktar|Экспорт отчёта|تصدير التقرير
+Computer policy|سیاست رایانه|Bilgisayar ilkesi|Политика компьютера|سياسة الكمبيوتر
+User policy|سیاست کاربر|Kullanıcı ilkesi|Политика пользователя|سياسة المستخدم
+Events in capture|رویدادهای ثبت‌شده|Kayıttaki olaylar|События|الأحداث المسجلة
+Overview|نمای کلی|Genel bakış|Обзор|نظرة عامة
+Capture health|وضعیت بررسی|Kayıt durumu|Состояние записи|حالة السجل
+Errors|خطاها|Hatalar|Ошибки|الأخطاء
+Warnings|هشدارها|Uyarılar|Предупреждения|التحذيرات
+Processing runs|دفعات پردازش|İşleme oturumları|Сеансы обработки|جلسات المعالجة
+Longest run|طولانی‌ترین پردازش|En uzun süre|Макс. время|أطول مدة
+Error assistant|راهنمای خطاها|Hata yardımı|Разбор ошибок|مساعد الأخطاء
+Processing times|زمان پردازش|İşleme süreleri|Время обработки|أوقات المعالجة
+Timeline|خط زمانی|Zaman çizelgesi|Хронология|التسلسل الزمني
+Processing run|دورهٔ پردازش|İşleme oturumu|Сеанс обработки|جلسة المعالجة
+Observation|مشاهده|Gözlem|Наблюдение|الملاحظة
+Level|سطح|Düzey|Уровень|المستوى
+Event evidence|جزئیات رویداد|Olay ayrıntıları|Сведения о событии|تفاصيل الحدث
+Resultant policies|سیاست‌های نهایی|İlke sonuçları|Итоговые политики|السياسات الناتجة
+Group Policy object|سیاست یا تنظیم|İlke veya ayar|Политика или параметр|السياسة أو الإعداد
+Scope|دامنهٔ اثر|Kapsam|Область|النطاق
+Reported state|وضعیت|Durum|Состояние|الحالة
+Evidence|شواهد|Kanıt|Данные|الأدلة
+Compare|مقایسه|Karşılaştır|Сравнение|المقارنة
+Before|قبل|Önce|До|قبل
+After|بعد|Sonra|После|بعد
+Changes only|فقط تغییرات|Yalnızca farklar|Только изменения|التغييرات فقط
+Difference|تفاوت|Fark|Разница|الفرق
+Case history|سوابق پرونده‌ها|Vaka geçmişi|История дел|سجل الحالات
+Edit case|ویرایش پرونده|Vakayı düzenle|Изменить дело|تعديل الحالة
+Computer|رایانه|Bilgisayar|Компьютер|الكمبيوتر
+User|کاربر|Kullanıcı|Пользователь|المستخدم
+Status|وضعیت|Durum|Статус|الحالة
+Change in errors|تغییر خطاها|Hata farkı|Δ ошибок|فرق الأخطاء
+Local workspace|فضای کار محلی|Yerel çalışma alanı|Локальная среда|مساحة عمل محلية
+Start with a capture|اول یک گزارش باز کنید|Bir kayıtla başlayın|Откройте запись|ابدأ بفتح سجل
+Collect this PC or import event files and an optional RSoP report.|این رایانه را بررسی کنید یا فایل‌های رویداد و در صورت نیاز گزارش RSoP را وارد کنید.|Bu bilgisayardan veri toplayın veya olayları ve isteğe bağlı RSoP raporunu içe aktarın.|Соберите данные на этом ПК или импортируйте события и отчёт RSoP.|اجمع بيانات هذا الجهاز أو استورد الأحداث وتقرير RSoP الاختياري.
+Errors recorded|خطا ثبت شده است|Hatalar kaydedildi|Обнаружены ошибки|تم تسجيل أخطاء
+Warnings recorded|هشدار ثبت شده است|Uyarılar kaydedildi|Есть предупреждения|تم تسجيل تحذيرات
+No event evidence|رویدادی برای بررسی وجود ندارد|Olay verisi yok|Нет данных о событиях|لا توجد بيانات أحداث
+No recorded errors or warnings|خطا یا هشداری ثبت نشده است|Hata veya uyarı kaydı yok|Нет ошибок и предупреждений|لم تسجل أخطاء أو تحذيرات
+Counts cover this capture only. Times require a matching start and end.|آمار مربوط به همین گزارش است. زمان فقط برای پردازش‌هایی با شروع و پایان متناظر محاسبه می‌شود.|Sayılar bu kayda aittir. Süreler için eşleşen başlangıç ve bitiş gerekir.|Сводка по этой записи. Для расчёта времени нужны начало и конец одного сеанса.|الإحصاءات لهذا السجل فقط. يتطلب حساب المدة بداية ونهاية متطابقتين.
+No findings to display|موردی برای نمایش نیست|Bulgu yok|Нет замечаний|لا توجد نتائج
+No matching start and end|شروع و پایان متناظر پیدا نشد|Eşleşen başlangıç ve bitiş yok|Нет пары начала и конца|لا توجد بداية ونهاية متطابقتان
+No capture open|گزارشی باز نیست|Açık kayıt yok|Нет открытой записи|لا يوجد سجل مفتوح
+Collect from this PC, import evidence, or scan selected domain computers.|از این رایانه، فایل گزارش یا رایانه‌های منتخب دامنه شروع کنید.|Bu bilgisayardan, bir dosyadan veya etki alanından başlayın.|Выберите этот ПК, файл или компьютеры домена.|ابدأ بهذا الجهاز أو بملف أو بأجهزة المجال المحددة.
+Unavailable|نامشخص|Bilinmiyor|Нет данных|غير متاح
+Ready|آماده|Hazır|Готово|جاهز
+Computers|رایانه‌ها|Bilgisayarlar|Компьютеры|الأجهزة
+Captures|گزارش‌ها|Kayıtlar|Записи|السجلات
+Open|باز|Açık|Открыто|مفتوحة
+In review|در حال بررسی|İncelemede|На проверке|قيد المراجعة
+Resolved|حل‌شده|Çözüldü|Решено|تم الحل
+Unreadable|ناخوانا|Okunamıyor|Ошибка чтения|تعذرت القراءة
+Save a capture to add notes.|برای افزودن یادداشت، ابتدا گزارش را ذخیره کنید.|Not eklemek için önce kaydedin.|Сохраните запись для добавления заметок.|احفظ السجل لإضافة ملاحظات.
+Private notes · excluded from reports|یادداشت خصوصی · در خروجی نمی‌آید|Özel notlar · rapora eklenmez|Личные заметки · не включаются в отчёт|ملاحظات خاصة لا تظهر في التقارير
+Save|ذخیره|Kaydet|Сохранить|حفظ
+Cancel|انصراف|İptal|Отмена|إلغاء
+Close|بستن|Kapat|Закрыть|إغلاق
+Save capture|ذخیرهٔ گزارش|Kaydı sakla|Сохранить запись|حفظ السجل
+Capture name|عنوان گزارش|Kayıt adı|Название записи|اسم السجل
+Changed|تغییر کرده|Değişti|Изменено|تغيّر
+Same observation|بدون تغییر|Aynı|Без изменений|لم يتغير
+Completed|تکمیل شد|Tamamlandı|Завершено|اكتملت
+Error recorded|خطا ثبت شد|Hata kaydı|Есть ошибка|تم تسجيل خطأ
+Warning recorded|هشدار ثبت شد|Uyarı kaydı|Есть предупреждение|تم تسجيل تحذير
+Completed with errors|تکمیل با خطا|Hatalarla tamamlandı|Завершено с ошибками|اكتملت مع أخطاء
+Completed with warnings|تکمیل با هشدار|Uyarılarla tamamlandı|Завершено с предупреждениями|اكتملت مع تحذيرات
+Completion unavailable|پایان نامشخص|Bitiş bilinmiyor|Завершение неизвестно|النهاية غير معروفة
+Check the reported Registry.pol path and error code. Compare the next run for this scope.|مسیر Registry.pol و کد خطا را بررسی کنید. اجرای بعدی همین دامنهٔ اثر را مقایسه کنید.|Registry.pol yolunu ve hata kodunu inceleyin. Aynı kapsamdaki sonraki oturumla karşılaştırın.|Проверьте путь Registry.pol и код ошибки. Сравните со следующим сеансом той же области.|راجع مسار Registry.pol ورمز الخطأ وقارن بالجلسة التالية للنطاق نفسه.
+Match the extension name with its start event and review earlier errors in this activity.|نام افزونه را با رویداد شروع تطبیق دهید و خطاهای قبلی همین فعالیت را بررسی کنید.|Uzantıyı başlangıç olayıyla eşleştirin ve önceki hataları inceleyin.|Сверьте имя расширения с событием запуска и проверьте предыдущие ошибки этого сеанса.|طابق اسم الملحق مع حدث البداية وراجع الأخطاء السابقة في النشاط نفسه.
+Compare the policy list with the RSoP scope and reported filtering reason.|فهرست سیاست‌ها را با محدوده و دلیل فیلتر در RSoP مقایسه کنید.|İlkeleri RSoP kapsamı ve filtre nedeni ile karşılaştırın.|Сравните политики с областью и причиной фильтрации в RSoP.|قارن قائمة السياسات بالنطاق وسبب التصفية في RSoP.
+Check the extension name and the completion of the entire run.|نام افزونه و پایان کل پردازش را بررسی کنید.|Uzantı adını ve oturumun tamamlanmasını kontrol edin.|Проверьте имя расширения и завершение сеанса.|راجع اسم الملحق واكتمال الجلسة بأكملها.
+Check the event details and related activity. Missing evidence does not establish success.|جزئیات رویداد و فعالیت مرتبط را بررسی کنید. نبود شواهد نشانهٔ موفقیت نیست.|Olayı ve ilgili etkinliği inceleyin. Eksik veri başarıyı kanıtlamaz.|Проверьте событие и связанную активность. Нехватка данных не подтверждает успех.|راجع الحدث والنشاط المرتبط به. نقص البيانات لا يثبت النجاح.
+Import Group Policy evidence|ورود شواهد Group Policy|İlke verilerini içe aktar|Импорт данных политик|استيراد بيانات السياسات
+Select Windows event exports, an RSoP XML report, or both.|فایل رویداد ویندوز، گزارش XML از RSoP یا هر دو را انتخاب کنید.|Windows olaylarını, RSoP XML raporunu veya ikisini seçin.|Выберите события Windows или отчёт RSoP XML либо оба источника.|اختر أحداث Windows أو تقرير RSoP XML أو كليهما.
+Choose event files|انتخاب فایل‌های رویداد|Olay dosyalarını seç|Выбрать файлы событий|اختر ملفات الأحداث
+Choose gpresult XML|انتخاب XML از gpresult|gpresult XML seç|Выбрать XML gpresult|اختر ملف gpresult XML
+No event export selected|فایل رویداد انتخاب نشده|Olay dosyası seçilmedi|Файлы не выбраны|لم يتم تحديد ملف أحداث
+No RSoP report selected|گزارش RSoP انتخاب نشده|RSoP raporu seçilmedi|Отчёт RSoP не выбран|لم يتم اختيار تقرير RSoP
+Open capture|باز کردن گزارش|Kaydı aç|Открыть запись|فتح السجل
+Imported Group Policy capture|گزارش واردشده|İçe aktarılan kayıt|Импортированная запись|سجل مستورد
+PDF always contains a one-page summary. Details apply to HTML and Excel only.|خروجی PDF همیشه خلاصهٔ یک‌صفحه‌ای است. جزئیات فقط در HTML و اکسل درج می‌شوند.|PDF her zaman tek sayfalık özettir. Ayrıntılar yalnızca HTML ve Excel içindir.|PDF содержит сводку на одной странице. Подробности доступны в HTML и Excel.|ملف PDF ملخص من صفحة واحدة. التفاصيل متاحة في HTML وExcel فقط.
+Include original messages, paths and policy names|درج پیام‌های اصلی، مسیرها و نام سیاست‌ها|Özgün iletileri, yolları ve ilke adlarını ekle|Включить сообщения, пути и названия политик|تضمين الرسائل الأصلية والمسارات وأسماء السياسات
+Include the selected comparison|افزودن مقایسهٔ انتخاب‌شده|Seçili karşılaştırmayı ekle|Включить сравнение|تضمين المقارنة المحددة
+Choose save location|انتخاب محل ذخیره|Konum seç|Выбрать папку|اختر موقع الحفظ
+Select a capture to review its evidence|یک گزارش را انتخاب کنید|Bir kayıt seçin|Выберите запись|اختر سجلاً
+Open a capture to review resultant policies.|گزارش را برای مشاهدهٔ سیاست‌ها باز کنید.|İlkeler için bir kayıt açın.|Откройте запись для просмотра политик.|افتح سجلاً لعرض السياسات.
+Open a capture to select a baseline and follow-up.|برای مقایسه، ابتدا گزارشی باز کنید.|Karşılaştırmak için kayıt açın.|Откройте запись для сравнения.|افتح سجلاً للمقارنة.
+Choose two distinct captures to compare their latest runs and RSoP observations.|برای مقایسهٔ آخرین اجراها و نتایج RSoP دو گزارش متفاوت انتخاب کنید.|Son oturumları ve RSoP verilerini karşılaştırmak için iki farklı kayıt seçin.|Выберите две разные записи для сравнения сеансов и RSoP.|اختر سجلين مختلفين لمقارنة الجلسات ونتائج RSoP.
+No RSoP policy records are available for this capture.|اطلاعات RSoP در این گزارش موجود نیست.|Bu kayıtta RSoP verisi yok.|Нет данных RSoP.|لا توجد بيانات RSoP.
+The RSoP snapshot reports resultant settings separately from the event timeline.|تنظیمات RSoP جدا از رویدادها نمایش داده می‌شوند.|RSoP ayarları olaylardan ayrı gösterilir.|Параметры RSoP показаны отдельно от событий.|تُعرض إعدادات RSoP بشكل منفصل عن الأحداث.
+No event selected|رویدادی انتخاب نشده|Olay seçilmedi|Событие не выбрано|لم يتم تحديد حدث
+Source labels match.|نام مبدأ یکسان است.|Kaynak adları aynı.|Источники совпадают.|تتطابق أسماء المصادر.
+The captures have different source labels.|نام مبدأ متفاوت است.|Kaynaklar farklı.|Источники различаются.|أسماء المصادر مختلفة.
+A single computer label is unavailable for at least one capture.|حداقل یک گزارش مبدأ یکتا ندارد.|En az bir kaydın tek kaynağı yok.|У одной из записей нет единого источника.|لا يتوفر مصدر واحد لسجل واحد على الأقل.
+The Before capture has a later capture time.|زمان گزارش «قبل» جدیدتر است.|Önce kaydı daha yeni.|Запись «До» сделана позже.|سجل «قبل» أحدث.
+Missing means absent from that report.|نبود یک مورد فقط به همان گزارش مربوط است.|Eksik öğe o raporda yer almıyor.|Отсутствие относится только к этому отчёту.|الغياب يعني غياب العنصر عن ذلك التقرير فقط.
+Not in report|در گزارش نیست|Raporda yok|Нет в отчёте|غير وارد في التقرير
+Computer · latest run|رایانه · آخرین اجرا|Bilgisayar · son oturum|Компьютер · последний сеанс|الكمبيوتر · آخر جلسة
+User · latest run|کاربر · آخرین اجرا|Kullanıcı · son oturum|Пользователь · последний сеанс|المستخدم · آخر جلسة
+Applied|اعمال شده|Uygulandı|Применено|مطبق
+Denied|رد شده|Reddedildi|Отказано|مرفوض
+Disabled|غیرفعال|Devre dışı|Отключено|معطّل
+Filtered|فیلتر شده|Filtrelendi|Отфильтровано|تمت تصفيته
+Listed|فهرست شده|Listelendi|В списке|مدرج
+Error|خطا|Hata|Ошибка|خطأ
+Warning|هشدار|Uyarı|Внимание|تحذير
+Info|اطلاعات|Bilgi|Сведения|معلومات
+Saving…|در حال ذخیره…|Kaydediliyor…|Сохранение…|جارٍ الحفظ…
+Evidence imported|گزارش وارد شد|İçe aktarıldı|Данные загружены|تم الاستيراد
+Comparison ready|مقایسه آماده است|Karşılaştırma hazır|Сравнение готово|المقارنة جاهزة
+Archive refreshed|بایگانی به‌روز شد|Arşiv yenilendi|Архив обновлён|تم تحديث الأرشيف
+Saved capture opened|گزارش باز شد|Kayıt açıldı|Запись открыта|تم فتح السجل
+Capture saved to the local archive|گزارش در بایگانی محلی ذخیره شد|Kayıt arşivlendi|Запись сохранена в архив|تم حفظ السجل في الأرشيف
+Scan|بررسی|Tara|Сбор|فحص
+Events|رویدادها|Olaylar|События|الأحداث
+Details|جزئیات|Ayrıntılar|Подробности|التفاصيل
+Use another Windows account|حساب دیگر ویندوز|Başka Windows hesabı|Другая учётная запись Windows|حساب Windows آخر
+Find computers in Active Directory and collect Group Policy evidence.|یافتن رایانه‌های دامنه و جمع‌آوری اطلاعات سیاست‌ها|Active Directory bilgisayarlarından ilke verisi alın.|Сбор данных политик с компьютеров Active Directory.|البحث عن أجهزة في Active Directory وجمع بيانات السياسات.
+Find computers|یافتن رایانه‌ها|Bilgisayar bul|Найти компьютеры|بحث عن الأجهزة
+Active Directory domain DNS name|نام DNS دامنه|Etki alanı DNS adı|DNS-имя домена|اسم DNS للمجال
+Select all shown|انتخاب همهٔ موارد|Görünenleri seç|Выбрать видимые|تحديد المعروض
+Clear selection|لغو انتخاب|Seçimi temizle|Снять выделение|إلغاء التحديد
+Filter computers|فیلتر رایانه‌ها|Bilgisayarları filtrele|Фильтр компьютеров|تصفية الأجهزة
+Scan reports|گزارش بررسی‌ها|Tarama raporları|Отчёты|تقارير الفحص
+Scan selected|بررسی موارد منتخب|Seçilenleri tara|Проверить выбранные|فحص المحدد
+About AFRF GPOCasebook|دربارهٔ AFRF GPOCasebook|AFRF GPOCasebook hakkında|Об AFRF GPOCasebook|حول AFRF GPOCasebook
+AFRF GPOCasebook Help|راهنمای AFRF GPOCasebook|AFRF GPOCasebook yardım|Справка AFRF GPOCasebook|مساعدة AFRF GPOCasebook
+Review Group Policy evidence|بررسی شواهد سیاست گروهی|Grup ilkelerini inceleyin|Просмотр групповых политик|مراجعة بيانات السياسات
+Quick guide|از ورود فایل‌ها، گزارش XML یا EVTX را باز کنید. در نمای کلی روی هر خطا بزنید تا جزئیات آن نمایش داده شود. گزارش را ذخیره کنید و در سوابق پرونده‌ها وضعیت و یادداشت خصوصی بنویسید. در مقایسه دو گزارش متفاوت انتخاب کنید. خروجی PDF خلاصه است. پیش از اشتراک‌گذاری گزارش‌های تفصیلی HTML و اکسل، اطلاعات خصوصی را بررسی کنید.|XML veya EVTX dosyasını içe aktarın. Genel bakışta hataya tıklayarak olayı açın. Kaydı arşivleyip vaka geçmişinde özel not ve durum ekleyin. İki kaydı karşılaştırın. PDF özettir. Ayrıntılı HTML ve Excel raporlarını paylaşmadan önce özel bilgileri kontrol edin.|Импортируйте XML или EVTX. Нажмите на ошибку в обзоре. Сохраните запись и добавьте статус и личные заметки в истории дел. Сравните две записи. PDF содержит сводку. Перед отправкой подробного отчёта HTML или Excel проверьте личные данные.|استورد XML أو EVTX ثم انقر على الخطأ في النظرة العامة لعرض الحدث. احفظ السجل وأضف الحالة والملاحظات الخاصة في سجل الحالات. اختر سجلين للمقارنة. ملف PDF ملخص. راجع البيانات الخاصة قبل مشاركة تقارير HTML أو Excel المفصّلة.
+Open demo|نمونهٔ آزمایشی|Örneği aç|Открыть пример|فتح المثال
+Sample data|دادهٔ آزمایشی|Örnek veri|Пример данных|بيانات تجريبية
+After repair|بعد از رفع خطا|Onarım sonrası|После исправления|بعد الإصلاح
+LocalGPO registry error|خطای رجیستری LocalGPO|LocalGPO kayıt defteri hatası|Ошибка реестра LocalGPO|خطأ سجل LocalGPO
+Registry policy error|خطای سیاست رجیستری|Kayıt defteri ilkesi hatası|Ошибка политики реестра|خطأ سياسة السجل
+Computer policy processing started|شروع پردازش سیاست رایانه|Bilgisayar ilkesi başladı|Начало обработки политики ПК|بدأت معالجة سياسة الجهاز
+Computer policy processing completed|پایان پردازش سیاست رایانه|Bilgisayar ilkesi tamamlandı|Обработка политики ПК завершена|انتهت معالجة سياسة الجهاز
+User policy processing started|شروع پردازش سیاست کاربر|Kullanıcı ilkesi başladı|Начало обработки политики пользователя|بدأت معالجة سياسة المستخدم
+User policy processing completed|پایان پردازش سیاست کاربر|Kullanıcı ilkesi tamamlandı|Обработка политики пользователя завершена|انتهت معالجة سياسة المستخدم
+Client-side extension started|شروع کار افزونهٔ کلاینت|İstemci uzantısı başladı|Расширение клиента запущено|بدأ ملحق العميل
+Client-side extension completed|پایان کار افزونهٔ کلاینت|İstemci uzantısı tamamlandı|Расширение завершило работу|اكتمل ملحق العميل
+Client-side extension warning|هشدار افزونهٔ کلاینت|İstemci uzantısı uyarısı|Предупреждение расширения|تحذير ملحق العميل
+Client-side extension error|خطای افزونهٔ کلاینت|İstemci uzantısı hatası|Ошибка расширения клиента|خطأ ملحق العميل
+Applicable GPOs listed|فهرست سیاست‌های مرتبط|Uygulanabilir GPO listesi|Применимые политики|السياسات القابلة للتطبيق
+Filtered GPOs listed|فهرست سیاست‌های فیلترشده|Filtrelenmiş GPO listesi|Отфильтрованные политики|السياسات التي تمت تصفيتها
+The operation could not be completed|عملیات انجام نشد|İşlem tamamlanamadı|Операция не выполнена|تعذر إكمال العملية
+Archive folder opened|پوشهٔ بایگانی باز شد|Arşiv klasörü açıldı|Папка архива открыта|تم فتح مجلد الأرشيف
+Opening archive…|در حال باز کردن بایگانی…|Arşiv açılıyor…|Открываем архив…|جارٍ فتح الأرشيف…
+Refreshing archive…|به‌روزرسانی بایگانی…|Arşiv yenileniyor…|Обновляем архив…|جارٍ تحديث الأرشيف…
+Comparing captures…|در حال مقایسه…|Karşılaştırılıyor…|Сравниваем записи…|جارٍ مقارنة السجلات…
+Opening saved capture…|در حال باز کردن گزارش…|Kayıt açılıyor…|Открываем запись…|جارٍ فتح السجل…
+Reading the selected evidence…|در حال خواندن فایل‌ها…|Dosyalar okunuyor…|Чтение файлов…|جارٍ قراءة الملفات…
+Saving capture to the archive…|ذخیره در بایگانی…|Arşive kaydediliyor…|Сохранение в архив…|جارٍ الحفظ في الأرشيف…
+Reading Windows Group Policy evidence…|در حال خواندن سیاست‌های ویندوز…|İlke verileri okunuyor…|Чтение данных политик…|جارٍ قراءة بيانات السياسات…

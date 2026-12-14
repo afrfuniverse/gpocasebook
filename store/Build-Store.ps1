@@ -3,7 +3,7 @@ param(
     [string] $IdentityName,
     [string] $Publisher,
     [string] $PublisherDisplayName,
-    [string] $DisplayName = 'GPOCasebook',
+    [string] $DisplayName = 'AFRF GPOCasebook',
     [switch] $ValidationOnly,
     [string] $AppExecutable,
     [string] $Output = (Join-Path (Split-Path -Parent $PSScriptRoot) 'build\store')

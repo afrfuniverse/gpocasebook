@@ -1,16 +1,28 @@
-# GPOCasebook
+# AFRF GPOCasebook
 
-GPOCasebook is a free, local-first Windows workbench for investigating Group Policy failures, comparing before-and-after captures, and exporting evidence that can be reviewed offline.
+AFRF GPOCasebook is a free, local-first Windows workbench for investigating Group Policy failures, comparing before-and-after captures, and exporting evidence that can be reviewed offline.
 
-**[Install free from Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ)** · [Build from source](#run-from-source) · [Watch the quick demo](https://youtu.be/UiXlY1ROzfM)
+**[Install free from Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ)** · [Download 0.3.0 for Windows x64](https://github.com/afrfuniverse/gpocasebook/releases/tag/v0.3.0) · [Build from source](#run-from-source) · [Watch the quick demo](https://youtu.be/UiXlY1ROzfM)
 
-![GPOCasebook timeline with sample Group Policy events](docs/images/timeline.png)
+![AFRF GPOCasebook overview with synthetic events](docs/images/overview.png)
+
+## Version 0.3.0
+
+- Choose **Open demo** for a pair of built-in examples. Select a finding on the overview to open its event.
+- Review matched durations and compare error counts, policy states and named settings exposed in RSoP XML. A missing record only describes that report.
+- Use **Case history** for saved computer labels, changes in error counts and private case notes. Trends use the preceding capture with the same label. Different observation periods affect counts.
+- Select English, Persian, Turkish, Russian or Arabic in the sidebar. The main workspace supports both light and dark themes. Some advanced dialogs, the extended reference and the reports use English.
+- Save a one-page PDF summary or a workbook with separate tabs for runs, events and available comparisons. Raw event fields remain available in detailed HTML.
 
 ## Screenshots
 
 | Timeline | Before and after comparison | Active Directory domain scan |
 | --- | --- | --- |
 | ![Timeline](docs/images/timeline.png) | ![Comparison](docs/images/comparison.png) | ![Domain scan](docs/images/domain-scan.png) |
+
+### More workspace languages
+
+[فارسی](docs/images/fa.png) · [Türkçe](docs/images/tr.png) · [Русский](docs/images/ru.png) · [العربية](docs/images/ar.png)
 
 ## What it does
 
@@ -20,7 +32,7 @@ GPOCasebook is a free, local-first Windows workbench for investigating Group Pol
 - Groups related events into a searchable timeline with channels, record numbers, timestamps, Activity IDs, and recorded fields.
 - Saves captures in a local archive and compares the latest User and Computer processing outcomes across two captures.
 - Scans selected Active Directory computers with authenticated Windows Event Log and Computer RSoP reads.
-- Exports offline HTML reports with a shareable summary mode and an optional detailed mode.
+- Exports offline HTML and Excel reports with a shareable summary mode and an optional detailed mode.
 - Keeps routine processing local. The app does not require an account or publisher telemetry.
 
 ## Requirements
@@ -47,7 +59,7 @@ Build.ps1 -Test compiles the workbench and setup wizard, runs the regression sui
 2. Use **Import files** when you already have event XML, an .evtx export, or an RSoP XML report.
 3. Open an event or RSoP snapshot from the timeline, then use **Save to archive** to keep the capture.
 4. Use **Compare** to review changes between a capture from before a repair and a follow-up capture.
-5. Use **Export HTML** to create an offline report. The shareable summary omits computer labels, policy names, and raw event fields. The detailed option includes internal evidence for controlled sharing.
+5. Use **Export report** to create an offline report. The shareable summary omits computer labels, policy names, and raw event fields. The detailed option includes internal evidence for controlled sharing.
 
 ## Active Directory domain scans
 
@@ -73,7 +85,7 @@ The default shareable HTML export removes named computers, named policies, and r
 
 ## Packaged builds
 
-Install [GPOCasebook 0.2.0 free from the Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ) on Windows 11 x64. See the [release notes](docs/Release-notes.md) for what changed.
+Install [GPOCasebook free from the Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ) on Windows 11 x64. See the [release notes](docs/Release-notes.md) for what changed.
 
 To build the classic installer or an MSIX locally, see [Run from source](#run-from-source) and the [Store packaging guide](store/README.md).
 

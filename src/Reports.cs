@@ -32,7 +32,7 @@ namespace GPOCasebook
             {
                 Guid id;
                 if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(file), "N", out id)) continue;
-                try { result.Add(new ArchiveEntry(Load(id))); }
+                try { result.Add(new ArchiveEntry(Load(id)) { Stage = Review.Load(root, id).Stage }); }
                 catch (IOException) { unreadable++; }
                 catch (InvalidDataException) { unreadable++; }
                 catch (UnauthorizedAccessException) { unreadable++; }
@@ -114,7 +114,22 @@ namespace GPOCasebook
                     write(stream);
                     stream.Flush(true);
                 }
-                if (overwrite && File.Exists(path)) File.Replace(temporary, path, null);
+                if (overwrite && File.Exists(path))
+                {
+                    // A preview or a scanner may keep a newly saved report open briefly.
+                    // Retry only transient locks and keep the original file until replacement succeeds.
+                    for (int attempt = 0; ; attempt++)
+                    {
+                        try { File.Replace(temporary, path, null); break; }
+                        catch (IOException ex)
+                        {
+                            int code = ex.HResult & 0xFFFF;
+                            if (attempt >= 5 || (code != 32 && code != 33 && code != 1175) ||
+                                !File.Exists(temporary) || !File.Exists(path)) throw;
+                            System.Threading.Thread.Sleep(35 << attempt);
+                        }
+                    }
+                }
                 else File.Move(temporary, path);
             }
             finally { if (File.Exists(temporary)) File.Delete(temporary); }
@@ -129,6 +144,12 @@ namespace GPOCasebook
         public string Host { get; private set; }
         public string Metadata { get; private set; }
         public string Display { get { return Title + " · " + Metadata; } }
+        public string Date { get { return CapturedUtc.Substring(0, 16).Replace('T',' '); } }
+        public string Trend { get; set; }
+        public string StageLabel { get { return L.T(Stage); } }
+        public string Stage { get; set; }
+        public int WarningCount { get; private set; }
+        public string Longest { get; private set; }
         public int ErrorCount { get; private set; }
 
         public ArchiveEntry(CaseData item)
@@ -137,6 +158,8 @@ namespace GPOCasebook
             Title = item.Title;
             CapturedUtc = item.CapturedUtc;
             Host = item.Host;
+            WarningCount = item.Events.Count(e => e.IsWarning);
+            Longest = Insights.Longest(item);
             ErrorCount = item.Events.Count(e => e.IsError);
             Metadata = item.CapturedUtc.Substring(0, 10) + "  ·  " + item.Host;
         }
@@ -157,11 +180,11 @@ namespace GPOCasebook
         {
             var html = new StringBuilder();
             html.Append("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">")
-                .Append("<title>GPOCasebook report</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#182635;margin:36px auto;")
+                .Append("<title>AFRF GPOCasebook report</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#182635;margin:36px auto;")
                 .Append("padding:0 24px;max-width:1060px}h1{margin:0}h2{margin-top:32px}table{width:100%;border-collapse:collapse}")
                 .Append("th,td{padding:9px;text-align:left;border-bottom:1px solid #dce4ec;vertical-align:top;overflow-wrap:anywhere}")
                 .Append("th{background:#edf3fa}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}small{color:#526579}</style>")
-                .Append("</head><body><h1>GPOCasebook report</h1>");
+                .Append("</head><body><h1>AFRF GPOCasebook report</h1>");
             if (includeDetails) html.Append("<p>").Append(E(current.Title)).Append(" · ").Append(E(current.Host)).Append("</p>");
             else html.Append("<p>Shareable summary</p>");
             html.Append("<p>Capture time <strong>").Append(E(current.CapturedUtc)).Append("</strong> · ")
@@ -174,7 +197,7 @@ namespace GPOCasebook
             html.Append("<h2>Processing runs</h2><p>Times are in UTC. Uncorrelated events appear separately.</p>");
             foreach (var run in PolicyRun.From(current))
             {
-                html.Append("<h3>").Append(E(run.Label)).Append("</h3><table><thead><tr><th>Time (UTC)</th>")
+                html.Append("<h3>").Append(E(run.Label + " · " + Insights.Duration(run))).Append("</h3><table><thead><tr><th>Time (UTC)</th>")
                     .Append("<th>Event ID</th><th>Channel / record</th><th>Observation</th></tr></thead><tbody>");
                 foreach (var e in run.Events)
                 {

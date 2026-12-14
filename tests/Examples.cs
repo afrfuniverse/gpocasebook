@@ -14,23 +14,7 @@ namespace GPOCasebook
 {
     internal static class Examples
     {
-        internal static CaseData Sample(bool after)
-        {
-            string kind = after ? "after" : "before";
-            var result = CaseData.Create(after ? "After repair" : "LocalGPO registry error", "Sample data");
-            using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("demo-" + kind + ".xml"))
-            {
-                result.Events = Evidence.LatestEvents(XDocument.Load(stream).Root.Elements()
-                    .Select(e => Evidence.ParseEvent(e, null)).Where(e => e != null));
-            }
-            result.CapturedUtc = result.Events.Last().Utc;
-            result.Policies.Add(new PolicyRecord { Name = "Local Group Policy", Scope = "Computer",
-                State = after ? "Applied" : "Listed", Reason = after ? "Sample RSoP records an application order." :
-                    "Sample RSoP does not record successful application." });
-            result.Policies.Add(new PolicyRecord { Name = "Workstation preferences", Scope = "User",
-                State = "Applied", Reason = "Sample RSoP records an application order." });
-            return result;
-        }
+        internal static CaseData Sample(bool after) { return SampleData.Sample(after); }
 
         internal static void Render(string destination, string archiveRoot)
         {
@@ -41,6 +25,8 @@ namespace GPOCasebook
             var workbench = new Workbench(archive);
             var before = Sample(false);
             workbench.Show(before);
+            RenderWindow(workbench.View, (FrameworkElement)workbench.View.Content, destination, "overview.png", 1440, 900);
+            ((TabControl)workbench.View.FindName("Tabs")).SelectedIndex = 1;
             RenderWindow(workbench.View, (FrameworkElement)workbench.View.Content, destination, "timeline.png", 1600, 900);
 
             var after = Sample(true);
@@ -61,9 +47,24 @@ namespace GPOCasebook
             }
             if (!later.IsEnabled) throw new InvalidOperationException("The comparison could not be opened for its screenshot.");
             workbench.ShowComparison(before, after);
-            ((TabControl)workbench.View.FindName("Tabs")).SelectedIndex = 2;
+            ((TabControl)workbench.View.FindName("Tabs")).SelectedIndex = 3;
             RenderWindow(workbench.View, (FrameworkElement)workbench.View.Content, destination, "comparison.png", 1600, 900);
 
+            foreach (var locale in new[] { 1, 2, 3, 4 })
+            {
+                L.Index = locale;
+                L.Light = locale == 1 || locale == 3;
+                var localized = new Workbench(archive);
+                localized.Show(before);
+                var content = (FrameworkElement)localized.View.Content;
+                content.FlowDirection = L.Direction;
+                RenderWindow(localized.View, content, destination, new[] { "", "fa", "tr", "ru", "ar" }[locale] + ".png", 1366, 810);
+            }
+            L.Index = 0;
+            L.Light = false;
+            PortableReports.Save(Path.Combine(destination,"summary.pdf"), before, before, after, false);
+            PortableReports.Save(Path.Combine(destination,"summary.xlsx"), before, before, after, false);
+            PortableReports.Save(Path.Combine(destination,"details.xlsx"), before, before, after, true);
             var domain = new DomainWindow(workbench.View, archive);
             string[] hosts = { "lab-dc01.example.test", "lab-win11.example.test", "lab-win12.example.test" };
             ((TextBox)domain.View.FindName("DomainName")).Text = "example.test";

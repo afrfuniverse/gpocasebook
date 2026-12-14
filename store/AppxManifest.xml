@@ -6,10 +6,10 @@
          IgnorableNamespaces="uap uap10 rescap">
   <Identity Name="AlirezaForoughifar.GPOCasebook.Validation"
             Publisher="CN=GPOCasebook Local Validation"
-            Version="0.2.0.0"
+            Version="0.3.0.0"
             ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>GPOCasebook</DisplayName>
+    <DisplayName>AFRF GPOCasebook</DisplayName>
     <PublisherDisplayName>Alireza Foroughifar</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -18,11 +18,15 @@
   </Dependencies>
   <Resources>
     <Resource Language="en-US" />
+    <Resource Language="fa-IR" />
+    <Resource Language="ar-SA" />
+    <Resource Language="tr-TR" />
+    <Resource Language="ru-RU" />
   </Resources>
   <Applications>
     <Application Id="GPOCasebook" Executable="GPOCasebook.exe"
                  uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
-      <uap:VisualElements DisplayName="GPOCasebook"
+      <uap:VisualElements DisplayName="AFRF GPOCasebook"
                           Description="Collect and compare Windows Group Policy evidence."
                           BackgroundColor="transparent"
                           Square150x150Logo="Assets\Square150x150Logo.png"

@@ -69,6 +69,8 @@ namespace GPOCasebook
         public bool IsError { get { return Id == 1096 || Level == 1 || Level == 2; } }
         public bool IsWarning { get { return Level == 3 && !IsError; } }
         public string Severity { get { return IsError ? "Error" : IsWarning ? "Warning" : "Info"; } }
+        public string LocalSummary { get { return L.T(Summary); } }
+        public string LocalSeverity { get { return L.T(Severity); } }
         public string Clock { get { return Utc.Substring(11, 8); } }
         public string EventNumber { get { return Id.ToString(CultureInfo.InvariantCulture); } }
         public string Summary
@@ -102,6 +104,8 @@ namespace GPOCasebook
         public string Scope { get; set; }
         public string State { get; set; }
         public string Reason { get; set; }
+        public string LocalScope { get { return L.T(Scope); } }
+        public string LocalState { get { return L.T(State); } }
     }
 
     internal static class Evidence
@@ -219,6 +223,21 @@ namespace GPOCasebook
                     records.Add(new PolicyRecord { Name = name, Scope = scope, State = state, Reason = reason });
                 }
             }
+            foreach (var section in root.Elements().Where(x => x.Name.LocalName == "ComputerResults" || x.Name.LocalName == "UserResults"))
+            {
+                foreach (var policy in section.Descendants().Where(x => x.Name.LocalName == "Policy" &&
+                    x.Ancestors().Any(a => a.Name.LocalName == "ExtensionData")))
+                {
+                    string name = Clip(Value(policy, "Name"), 384);
+                    string state = Clip(Value(policy, "State"), 128);
+                    if (name.Length == 0 || state.Length == 0) continue;
+                    if (records.Count >= 2000) throw new InvalidDataException("This report exceeds 2,000 records.");
+                    string category = Clip(Value(policy, "Category"), 384);
+                    records.Add(new PolicyRecord { Name = "[Setting] " + (category.Length > 0 ? category + " / " : "") + name,
+                        Scope = section.Name.LocalName == "ComputerResults" ? "Computer" : "User",
+                        State = state, Reason = "State reported by RSoP" });
+                }
+            }
             return records;
         }
 
@@ -271,7 +290,7 @@ namespace GPOCasebook
                 warnings ? (completed ? "Completed with warnings" : "Warning recorded") :
                 completed ? "Completed" : "Completion unavailable";
             Label = Events[0].Utc.Substring(0, 10) + "  " + Events[0].Clock + " UTC   ·   " +
-                Scope + "   ·   " + Outcome +
+                L.T(Scope) + "   ·   " + L.T(Outcome) +
                 (Events[0].Activity.Length == 0 || Events[0].Computer.Length == 0 ? "   ·   Uncorrelated" : "");
         }
 
@@ -331,6 +350,7 @@ namespace GPOCasebook
                     Item = scope + " · latest run", Before = older == null ? "Unavailable" : older.Outcome,
                     After = newer == null ? "Unavailable" : newer.Outcome });
             }
+            Insights.Compare(rows, before, after);
             var matches = before.Policies.Select(p => p.Scope + " · " + p.Name)
                 .Union(after.Policies.Select(p => p.Scope + " · " + p.Name), StringComparer.OrdinalIgnoreCase)
                 .OrderBy(x => x, StringComparer.OrdinalIgnoreCase);

@@ -54,7 +54,7 @@ namespace GPOCasebook
             this.archive = archive;
             this.packageFamily = packageFamily;
             using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("DomainWindow.xaml"))
-                window = (Window)XamlReader.Load(stream);
+                window = L.WindowFrom(stream);
             window.Resources.MergedDictionaries.Add(owner.Resources);
             window.ShowInTaskbar = false;
 

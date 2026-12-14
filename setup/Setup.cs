@@ -163,7 +163,7 @@ namespace GPOCasebook.Setup
             else File.Delete(DesktopLink);
             using (var key = Registry.CurrentUser.CreateSubKey(UninstallKey))
             {
-                key.SetValue("DisplayName", Product);
+                key.SetValue("DisplayName", "AFRF " + Product);
                 key.SetValue("Publisher", "Alireza Foroughifar");
                 key.SetValue("DisplayVersion", Version);
                 key.SetValue("InstallLocation", Folder);
@@ -285,7 +285,7 @@ namespace GPOCasebook.Setup
                 }
                 if (uninstall)
                 {
-                    if (MessageBox.Show("Remove GPOCasebook from this Windows profile?\n\nYour archived captures stay in "
+                    if (MessageBox.Show("Remove AFRF GPOCasebook from this Windows profile?\n\nYour archived captures stay in "
                         + Install.Archive + ".", "GPOCasebook uninstall", MessageBoxButtons.OKCancel,
                         MessageBoxIcon.Question) == DialogResult.OK) Install.Remove();
                     return 0;
@@ -296,7 +296,7 @@ namespace GPOCasebook.Setup
             catch (Exception e)
             {
                 if (verify) File.WriteAllText(args[1], e.ToString());
-                else MessageBox.Show(e.Message, "GPOCasebook Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else MessageBox.Show(e.Message, "AFRF GPOCasebook Setup", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 1;
             }
         }
@@ -318,7 +318,7 @@ namespace GPOCasebook.Setup
 
         public Wizard()
         {
-            Text = "GPOCasebook Setup";
+            Text = "AFRF GPOCasebook Setup";
             Font = new Font("Segoe UI", 10F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(660, 429);
@@ -330,7 +330,7 @@ namespace GPOCasebook.Setup
             ForeColor = Light;
 
             var header = new Panel { BackColor = Panel, Bounds = new Rectangle(0, 0, 660, 77) };
-            header.Controls.Add(Label("GPOCasebook", 28, 17, 24, Color.White));
+            header.Controls.Add(Label("AFRF GPOCasebook", 28, 17, 24, Color.White));
             var version = Label(Install.Version, 550, 30, 11, Muted);
             header.Controls.Add(version);
             Controls.Add(header);
@@ -340,7 +340,7 @@ namespace GPOCasebook.Setup
             description = new Label { Bounds = new Rectangle(30, 184, 593, 66), ForeColor = Muted };
             path = new Label { Bounds = new Rectangle(30, 246, 594, 44), ForeColor = Light, AutoEllipsis = true };
             desktop = new CheckBox { Text = "Create a desktop shortcut", Bounds = new Rectangle(30, 298, 560, 25) };
-            launch = new CheckBox { Text = "Open GPOCasebook", Checked = true, Bounds = new Rectangle(30, 298, 560, 25) };
+            launch = new CheckBox { Text = "Open AFRF GPOCasebook", Checked = true, Bounds = new Rectangle(30, 298, 560, 25) };
             progress = new ProgressBar { Bounds = new Rectangle(30, 303, 595, 12), Style = ProgressBarStyle.Marquee };
             cancel = UiButton("Cancel", 320, false);
             back = UiButton("Back", 424, false);
@@ -394,7 +394,7 @@ namespace GPOCasebook.Setup
         {
             page = value;
             step.Text = value == 0 ? "1 OF 3  ·  WELCOME" : value == 1 ? "2 OF 3  ·  OPTIONS" : "3 OF 3  ·  COMPLETE";
-            headline.Text = value == 0 ? "Install GPOCasebook" : value == 1 ? "Ready to install" : "Installation complete";
+            headline.Text = value == 0 ? "Install AFRF GPOCasebook" : value == 1 ? "Ready to install" : "Installation complete";
             description.Text = value == 0
                 ? "Review Windows Group Policy events, compare captures and keep a local archive. Setup installs for your Windows account."
                 : value == 1 ? "Setup will add GPOCasebook to your Start menu and install the files in the folder below."

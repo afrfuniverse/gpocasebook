@@ -1,10 +1,12 @@
-GPOCasebook is a Windows 11 x64 desktop app for viewing Group Policy evidence.
+AFRF GPOCasebook is a Windows 11 x64 desktop app for viewing Group Policy evidence.
 
-Launch GPOCasebook from Start. The app opens to an empty workbench. Help describes
+Launch AFRF GPOCasebook from Start. The app opens to an empty workbench. Help describes
 the features and About shows the release version and MIT license. No GPOCasebook
 account is required.
 
-To review a capture without an Active Directory test environment, select
+Choose Open demo for an offline example. Select a finding to view the event. In Compare, select Changes only. Export report supports HTML, Excel and a summary PDF. Save to archive enables case notes in Case history.
+
+To test a file import, select
 Import files and open examples/demo-before.xml from the public repository.
 Select a processing run and an event, save the capture to the archive, and
 export an HTML report. The files in examples contain synthetic data.

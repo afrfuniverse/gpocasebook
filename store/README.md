@@ -8,7 +8,7 @@ Windows packaging API to write the package and check its manifest.
 
 ## Build the submission package
 
-For updates, open the existing GPOCasebook product in Microsoft Partner Center.
+Verify the display name is reserved on the existing product before submitting the rebranded build. For updates, open the existing GPOCasebook product in Microsoft Partner Center.
 Under **Product management → Product identity**, copy the package Name,
 Publisher, and PublisherDisplayName exactly as shown.
 [Microsoft's product identity guide](https://learn.microsoft.com/en-us/windows/apps/publish/view-app-identity-details)
@@ -17,7 +17,7 @@ Publisher, and PublisherDisplayName exactly as shown.
 $gpoIdentity = Read-Host 'Package/Identity/Name'
 $gpoPublisher = Read-Host 'Package/Identity/Publisher'
 $gpoPublisherDisplay = Read-Host 'Package/Properties/PublisherDisplayName'
-$gpoReserve = 'GPOCasebook'
+$gpoReserve = 'AFRF GPOCasebook'
 .\store\Build-Store.ps1 -IdentityName $gpoIdentity -Publisher $gpoPublisher -PublisherDisplayName $gpoPublisherDisplay -DisplayName $gpoReserve
 ```
 

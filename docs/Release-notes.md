@@ -1,3 +1,12 @@
+# AFRF GPOCasebook 0.3.0
+
+- Adds a demo with synthetic events and a paired comparison.
+- Links recorded errors to the timeline and explains common Group Policy events offline.
+- Shows matched processing times, error trends by computer label and changes in reported RSoP settings.
+- Adds private review notes, issue status, a changes-only filter and a local case history.
+- Includes a one-page PDF summary and Excel workbooks alongside HTML reports.
+- Adds five workspace languages and light and dark themes. Keeps existing capture files and the Windows package identity.
+
 # GPOCasebook 0.2.0
 
 - Opens directly to the workbench for local collection, imports, or domain scans.

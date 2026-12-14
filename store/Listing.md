@@ -1,4 +1,4 @@
-# GPOCasebook
+# AFRF GPOCasebook
 
 ## Short description
 
@@ -7,12 +7,12 @@ and Active Directory domains.
 
 ## Description
 
-GPOCasebook helps you investigate Windows Group Policy processing. Collect
+AFRF GPOCasebook helps you investigate Windows Group Policy processing. Collect
 evidence from this PC, import exported Windows logs and RSoP files, or select
 computers from an Active Directory domain. See event timelines and recorded
 policy outcomes, then compare two captures before and after a change.
 
-Search and reopen local archives. Export HTML summaries for sharing or
+Review processing times and error trends. Save private notes in your local archive. Export a one-page PDF, HTML or Excel summaries for sharing, or
 detailed reports for internal review. Domain scans record which sources each
 computer returned and save the evidence available from each computer.
 
@@ -25,7 +25,13 @@ require access to the selected Active Directory and Windows log sources.
 - Local collection and EVTX, XML, and RSoP imports
 - Read-only Active Directory computer discovery and selected PC collection
 - Searchable local archive and before-and-after comparison
-- HTML capture reports and internal domain scan summaries
+- PDF, Excel and HTML reports
+- Local case notes, status tracking and a demo with synthetic evidence
+- Light and dark themes with English, Persian, Turkish, Russian and Arabic workspace options
+
+## What’s new in 0.3.0
+
+Open a demo, select an error to see its event, and compare reported policies and settings across two captures. Track case progress by computer and export shareable summaries.
 
 ## Listing settings
 

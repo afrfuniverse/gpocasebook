@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Domain scan · GPOCasebook" Width="1110" Height="714" MinWidth="780" MinHeight="570"
+        Title="Domain scan · AFRF GPOCasebook" Width="1110" Height="714" MinWidth="780" MinHeight="570"
         WindowStartupLocation="CenterOwner" Background="#0C121C" Foreground="#E9EFF8"
         FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
     <Grid Margin="22,17,22,15" TextOptions.TextFormattingMode="Display">

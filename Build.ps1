@@ -19,7 +19,7 @@ if (-not (Test-Path -LiteralPath $gpoFramework)) {
 }
 $gpoReferences = @(
     'mscorlib.dll', 'System.dll', 'System.Core.dll', 'System.Xml.dll', 'System.Xml.Linq.dll',
-    'System.Runtime.Serialization.dll', 'System.DirectoryServices.dll'
+    'System.IO.Compression.dll', 'System.Runtime.Serialization.dll', 'System.DirectoryServices.dll'
 ) | ForEach-Object { "/reference:$(Join-Path $gpoFramework $_)" }
 $gpoOutput = [IO.Path]::GetFullPath($Output)
 [IO.Directory]::CreateDirectory($gpoOutput) | Out-Null
@@ -30,15 +30,19 @@ function Invoke-GpoCompiler([string[]] $Options) {
 }
 
 $gpoAppSources = @('AssemblyInfo.cs', 'Evidence.cs', 'Capture.cs', 'Reports.cs', 'PackageIdentity.cs',
-    'DomainScan.cs', 'DomainWindow.cs', 'Workbench.cs') | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
+    'DomainScan.cs', 'DomainWindow.cs', 'Workbench.cs', 'SampleData.cs', 'Insights.cs', 'Workspace.cs', 'Localization.cs', 'PortableReports.cs') | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
 $gpoIcon = Join-Path $PSScriptRoot 'assets\GPOCasebook.ico'
 $gpoAppResources = @(
     "/resource:$(Join-Path $PSScriptRoot 'assets\GPOCasebook.png'),GPOCasebook.png",
+    "/resource:$(Join-Path $PSScriptRoot 'src\Languages.txt'),Languages.txt",
     "/resource:$(Join-Path $PSScriptRoot 'src\Workbench.xaml'),Workbench.xaml",
     "/resource:$(Join-Path $PSScriptRoot 'src\DomainWindow.xaml'),DomainWindow.xaml",
     "/resource:$(Join-Path $PSScriptRoot 'docs\Help.txt'),Help.txt",
     "/resource:$(Join-Path $PSScriptRoot 'LICENSE'),LICENSE.txt"
 )
+$gpoAppResources += @('before', 'after') | ForEach-Object {
+        "/resource:$(Join-Path $PSScriptRoot "examples\demo-$_.xml"),demo-$_.xml"
+    }
 $gpoWpf = @('System.Xaml.dll', 'WPF\WindowsBase.dll', 'WPF\PresentationCore.dll', 'WPF\PresentationFramework.dll') |
     ForEach-Object { "/reference:$(Join-Path $gpoFramework $_)" }
 $gpoApp = Join-Path $gpoOutput 'GPOCasebook.exe'
@@ -57,12 +61,9 @@ Invoke-GpoCompiler ($gpoSetupArgs + $gpoSetupReferences)
 
 if ($Test) {
     $gpoTests = Join-Path $gpoOutput 'GPOCasebook.Tests.exe'
-    $gpoSamples = @('before', 'after') | ForEach-Object {
-        "/resource:$(Join-Path $PSScriptRoot "examples\demo-$_.xml"),demo-$_.xml"
-    }
     $gpoTestSources = @('Tests.cs', 'Examples.cs') | ForEach-Object { Join-Path $PSScriptRoot "tests\$_" }
     Invoke-GpoCompiler (@('/target:exe', '/main:GPOCasebook.Tests', "/out:$gpoTests") +
-        $gpoTestSources + $gpoAppSources + $gpoWpf + $gpoAppResources + $gpoSamples)
+        $gpoTestSources + $gpoAppSources + $gpoWpf + $gpoAppResources )
     & $gpoTests
     if ($LASTEXITCODE -ne 0) { throw 'The regression tests failed.' }
     $gpoVerify = Join-Path $gpoOutput ('setup-verify-' + [Guid]::NewGuid().ToString('N') + '.txt')

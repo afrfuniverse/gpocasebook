@@ -46,12 +46,105 @@ namespace GPOCasebook
                 Test("A pre-domain-scan archive still opens", LegacyArchive);
                 Test("HTML encodes event details and omits them by default", Export);
                 Test("Saving a second export can replace the output file", ReplaceReport);
+                Test("A locked report is replaced only after release", () => {
+                    var path = Path.Combine(Root, "locked.html");
+                    File.WriteAllText(path, "previous report");
+                    using (var locked = File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read))
+                    {
+                        var release = new Thread(() => { Thread.Sleep(125); locked.Dispose(); });
+                        release.Start();
+                        HtmlReport.Save(path, Examples.Sample(false), null, null, false);
+                        release.Join();
+                    }
+                    Require(File.ReadAllText(path).Contains("Shareable summary"), "Replacement failed");
+                });
                 Test("Domain and host fields accept only DNS names", DomainNames);
                 Test("Remote RSoP arguments use integrated Windows credentials", RemoteRsop);
                 Test("Windows account prompt arguments survive spaces", RunAsQuoting);
                 Test("Packaged Windows sessions use the same archive as their parent", PackageArchive);
                 Test("Domain scan archives completed and partial captures", ScanArchive);
                 Test("Cancelled scans preserve saved files and leave targets queued", ScanCancel);
+                Test("Start and end must match activity, scope and host", () => {
+                    var item = Examples.Sample(false);
+                    var runs = PolicyRun.From(item);
+                    Require(Insights.Longest(item) == "865 ms" && runs.Count(r => Insights.Milliseconds(r).HasValue) == 1, "Duration mismatch");
+                    var end = item.Events.Single(e => e.Id == 8005);
+                    end.Id = 8004;
+                    Require(Insights.Longest(item) == "—", "Mismatched end was paired");
+                    end.Id = 8005; end.Computer = "OTHER";
+                    Require(Insights.Longest(item) == "—", "Unrelated host was paired");
+                    Require(Insights.Longest(CaseData.Create("Test","Sample")) == "—", "Empty evidence");
+                });
+                Test("Reviewer metadata stays separate from original evidence", () => {
+                    var a = new Archive(Path.Combine(Root, "Notes"));
+                    var c = Examples.Sample(false);
+                    a.Save(c);
+                    string file = Directory.GetFiles(a.FolderPath,"*.json").Single();
+                    var bytes = File.ReadAllBytes(file);
+                    var r = new Review { Stage = "Resolved", Note = "سلام\nprivate" };
+                    r.Save(a.FolderPath,c.Id);
+                    int skipped;
+                    Require(Review.Load(a.FolderPath,c.Id).Note == r.Note && a.List(out skipped).Single().Stage == r.Stage, "Review lost");
+                    Require(File.ReadAllBytes(file).SequenceEqual(bytes), "Capture modified");
+                    File.WriteAllText(Directory.GetFiles(Path.Combine(a.FolderPath,"Reviews")).Single(),"corrupt");
+                    Require(Review.Load(a.FolderPath,c.Id).Unreadable && a.List(out skipped).Count == 1,"Unreadable review hid a capture");
+                });
+                Test("Change in error count uses matching computer labels", () => {
+                    var left = new ArchiveEntry(Examples.Sample(false));
+                    var right = new ArchiveEntry(Examples.Sample(true));
+                    var other = Examples.Sample(false);
+                    other.Events.ForEach(e => e.Computer = "OTHER");
+                    var extra = new ArchiveEntry(other);
+                    Workbench.Trends(new[] { right, left, extra });
+                    Require(right.Trend == "-2" && extra.Trend == "—" && left.Trend == "—", "Wrong comparison");
+                });
+                Test("Named RSoP settings remain comparable", () => {
+                    string path = Path.Combine(Root,"setting.xml");
+                    File.WriteAllText(path,"<Rsop><ComputerResults><ExtensionData><Extension><Policy><Name>Test</Name><Category>Demo</Category><State>Enabled</State></Policy></Extension></ExtensionData></ComputerResults></Rsop>");
+                    var c = CaseData.Create("A","Test"); c.Policies = Evidence.ReadRsop(path);
+                    var d = CaseData.Create("B","Test"); d.Policies = Evidence.ReadRsop(path);
+                    d.Policies.Single().State = "Disabled";
+                    Require(ComparisonRow.Build(c,d).Any(r=>r.Item.Contains("[Setting]") && r.Before=="Enabled" && r.After=="Disabled"), "Setting missing");
+                });
+                Test("Shareable reports exclude identifiable strings and Excel formulas", () => {
+                    var c = Examples.Sample(false);
+                    c.Policies[0].Name = "=PRIVATE_TEST";
+                    c.Events[0].Message = "PRIVATE_TEST";
+                    foreach (var ext in new[] { ".html", ".xlsx", ".pdf" })
+                    {
+                        string path = Path.Combine(Root,"public"+ext);
+                        PortableReports.Save(path, c, c, Examples.Sample(true), false);
+                        string text = ext == ".xlsx" ? WorkbookXml(path) : File.ReadAllText(path);
+                        Require(!text.Contains("PRIVATE_TEST") && !text.Contains("LAB-WIN11"), "Sensitive export " + ext);
+                    }
+                    var details = Path.Combine(Root,"private.xlsx");
+                    PortableReports.Save(details,c,null,null,true);
+                    string xml = WorkbookXml(details);
+                    Require(xml.Contains("=PRIVATE_TEST") && xml.Contains("inlineStr") && !xml.Contains("<f>"),"Unexpected cell type");
+                });
+                Test("Demo opens paired evidence without touching the archive", () => {
+                    var path = Path.Combine(Root, "EmptyDemo");
+                    var w = new Workbench(new Archive(path));
+                    w.Demo();
+                    Require(!Directory.Exists(path), "Demo wrote a file");
+                    Require(((System.Windows.Controls.DataGrid)w.View.FindName("CompareGrid")).Items.Count >= 5, "Demo comparison missing");
+                });
+                Test("Preferences and five localized layouts in both themes", () => {
+                    for (int i=0; i<10; i++)
+                    {
+                        L.Index = i % 5; L.Light = i >= 5;
+                        L.Save(Root);
+                        L.Index = 0; L.Light = false; L.Load(Root);
+                        var w = new Workbench(new Archive(Root));
+                        w.Show(Examples.Sample(false));
+                        w.ShowComparison(Examples.Sample(false),Examples.Sample(true));
+                        Require(L.Index == i % 5 && L.Light == (i>=5) && w.View.FlowDirection == L.Direction, "Display mismatch");
+                        Require((L.Index==0)==(L.T("Overview")=="Overview"), "Missing translation");
+                        Require(((System.Windows.Controls.ItemsControl)w.View.FindName("Findings")).Items.Count==2,"Assistant findings");
+                        w.CreateDocumentationDialog(true);
+                    }
+                    L.Index=0; L.Light=false;
+                });
                 Console.WriteLine("{0} tests passed.", passed);
                 return 0;
             }
@@ -60,6 +153,15 @@ namespace GPOCasebook
                 Console.Error.WriteLine(error);
                 return 1;
             }
+        }
+
+        private static string WorkbookXml(string path)
+        {
+            using (var stream = File.OpenRead(path))
+            using (var zip = new System.IO.Compression.ZipArchive(stream))
+                return String.Concat(zip.Entries.Select(e => {
+                    using (var r = new StreamReader(e.Open())) return r.ReadToEnd();
+                }));
         }
 
         private static void Test(string name, Action action)

@@ -1,3 +1,10 @@
+AFRF GPOCasebook 0.3.0
+Open demo loads a synthetic pair in memory. Compare shows the two example captures together. No data is saved until you choose to archive a capture.
+
+Overview shows recorded errors and warnings. Click a finding to open the corresponding event. The chart shows up to eight longest matched runs, and the assistant shows up to ten event IDs. Missing endpoints appear as a dash.
+
+Save a capture and use Case history to edit its status or notes. Double-click a row to open the capture. Error changes compare saved captures with the same computer label. Check the time range and source completeness before interpreting a change. Case notes are local plain text and are excluded from exports.
+
 Review this computer
 1. Select Collect this PC to read the last 24 hours of Group Policy events and the current RSoP snapshot.
 2. In Timeline, select a processing run and an event. Event evidence shows the time, channel, error fields and Windows message when available.
@@ -7,7 +14,7 @@ Import another computer's evidence
 Select Import files and choose EVTX exports or Windows event XML. You can also add a gpresult /x XML report. Give the capture a name and select Open capture.
 
 Save, compare and export
-Use Save to archive to keep a capture. Find saved captures by name, computer or date. In Compare, choose the earlier and later capture. Review the latest User and Computer outcomes and the RSoP observations. Export HTML saves a shareable summary by default. Choose Include original messages, paths and policy names for an internal report.
+Use Save to archive to keep a capture. Find saved captures by name, computer or date. In Compare, choose the earlier and later capture. Review the latest User and Computer outcomes and the RSoP observations. Export report offers HTML, Excel and a one-page PDF. HTML and Excel default to a shareable summary. The PDF always omits details. Choose Include original messages, paths and policy names for an internal report.
 
 Scan computers in a domain
 1. Select Domain scan. Use the current Windows account or select Use another Windows account and enter the password in the Windows Run as prompt.

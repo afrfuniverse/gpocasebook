@@ -2,7 +2,7 @@
 
 AFRF GPOCasebook is a free, local-first Windows workbench for investigating Group Policy failures, comparing before-and-after captures, and exporting evidence that can be reviewed offline.
 
-**[Install free from Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ)** · [Download 0.3.0 for Windows x64](https://github.com/afrfuniverse/gpocasebook/releases/tag/v0.3.0) · [Build from source](#run-from-source) · [Watch the quick demo](https://youtu.be/UiXlY1ROzfM)
+**[Install free from Microsoft Store](https://apps.microsoft.com/detail/9N6D294Z5PMZ)** · [Download 0.3.0 for Windows x64](https://github.com/afrfuniverse/gpocasebook/releases/tag/v0.3.0) · [Build from source](#run-from-source) · [Watch the quick demo](https://youtu.be/UiXlY1ROzfM) · [💖 Sponsor my work](https://github.com/sponsors/afrfuniverse)
 
 ![AFRF GPOCasebook overview with synthetic events](docs/images/overview.png)
 

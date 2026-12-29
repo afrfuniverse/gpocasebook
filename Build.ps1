@@ -30,10 +30,12 @@ function Invoke-GpoCompiler([string[]] $Options) {
 }
 
 $gpoAppSources = @('AssemblyInfo.cs', 'Evidence.cs', 'Capture.cs', 'Reports.cs', 'PackageIdentity.cs',
-    'DomainScan.cs', 'DomainWindow.cs', 'Workbench.cs', 'SampleData.cs', 'Insights.cs', 'Workspace.cs', 'Localization.cs', 'PortableReports.cs') | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
+    'DomainScan.cs', 'DomainWindow.cs', 'Workbench.cs', 'SampleData.cs', 'Insights.cs', 'Workspace.cs', 'Localization.cs', 'PortableReports.cs', 'ComparisonSummary.cs', 'ShareDialog.cs', 'EventPatterns.cs', 'PatternDialog.cs') | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
 $gpoIcon = Join-Path $PSScriptRoot 'assets\GPOCasebook.ico'
 $gpoAppResources = @(
     "/resource:$(Join-Path $PSScriptRoot 'assets\GPOCasebook.png'),GPOCasebook.png",
+    "/resource:$(Join-Path $PSScriptRoot 'assets\AFRF-Universe-Logo.png'),AFRF-Universe-Logo.png",
+    "/resource:$(Join-Path $PSScriptRoot 'assets\mini-riff.png'),mini-riff.png",
     "/resource:$(Join-Path $PSScriptRoot 'src\Languages.txt'),Languages.txt",
     "/resource:$(Join-Path $PSScriptRoot 'src\Workbench.xaml'),Workbench.xaml",
     "/resource:$(Join-Path $PSScriptRoot 'src\DomainWindow.xaml'),DomainWindow.xaml",
@@ -61,7 +63,7 @@ Invoke-GpoCompiler ($gpoSetupArgs + $gpoSetupReferences)
 
 if ($Test) {
     $gpoTests = Join-Path $gpoOutput 'GPOCasebook.Tests.exe'
-    $gpoTestSources = @('Tests.cs', 'Examples.cs') | ForEach-Object { Join-Path $PSScriptRoot "tests\$_" }
+    $gpoTestSources = @('Tests.cs', 'Examples.cs', 'PatternTests.cs') | ForEach-Object { Join-Path $PSScriptRoot "tests\$_" }
     Invoke-GpoCompiler (@('/target:exe', '/main:GPOCasebook.Tests', "/out:$gpoTests") +
         $gpoTestSources + $gpoAppSources + $gpoWpf + $gpoAppResources )
     & $gpoTests

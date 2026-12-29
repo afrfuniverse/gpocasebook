@@ -414,7 +414,11 @@
                             </Grid>
                             <TextBlock x:Name="CompareHint" DockPanel.Dock="Top" Foreground="{StaticResource Muted}"
                                        TextWrapping="Wrap" Margin="0,8,0,10"/>
-                            <CheckBox x:Name="ChangesOnly" DockPanel.Dock="Top" Foreground="{StaticResource Text}" Content="Changes only" Margin="0,0,0,8"/>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+                                <Button x:Name="ShareCounts" DockPanel.Dock="Right" Content="Share counts" Foreground="{StaticResource Accent}" Padding="13,6" IsEnabled="False"/>
+                                <Button x:Name="EventPatterns" DockPanel.Dock="Right" Content="Event patterns" Foreground="{StaticResource Accent}" Padding="13,6" Margin="0,0,9,0" IsEnabled="False"/>
+                                <CheckBox x:Name="ChangesOnly" VerticalAlignment="Center" Foreground="{StaticResource Text}" Content="Changes only"/>
+                            </DockPanel>
                             <DataGrid x:Name="CompareGrid" AutomationProperties.Name="Before and after observations">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Observation" Binding="{Binding Item}" Width="2*" MinWidth="220"/>

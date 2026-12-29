@@ -6,6 +6,10 @@ account is required.
 
 Choose Open demo for an offline example. Select a finding to view the event. In Compare, select Changes only. Export report supports HTML, Excel and a summary PDF. Save to archive enables case notes in Case history.
 
+For 0.5.0, select Open demo, Compare, then Event patterns. The example has an Operational error that appears only in the first capture and an event with missing System channel coverage in the second capture. Filter by event ID 1096 and choose Export totals to save an HTML report. You can perform this check entirely offline.
+
+For 0.4.0, use Open demo, then Compare and Share counts. The preview shows two errors before and zero after. Save a local report in PDF, Excel or HTML. No live scan, account or network is needed for this test.
+
 To test a file import, select
 Import files and open examples/demo-before.xml from the public repository.
 Select a processing run and an event, save the capture to the archive, and

@@ -9,7 +9,7 @@ using System.Globalization;
 
 namespace GPOCasebook
 {
-    internal static class PortableReports
+    internal static partial class PortableReports
     {
         public static void Save(string path, CaseData data, CaseData before, CaseData after, bool details)
         {
@@ -70,6 +70,11 @@ namespace GPOCasebook
                 var rows = ComparisonRow.Build(before, after);
                 sheets["Comparison"].AddRange((details ? rows : rows.Take(2)).Select(r => new[] { r.Item, r.Before, r.After }));
             }
+            Workbook(output, sheets);
+        }
+
+        private static void Workbook(Stream output, Dictionary<string,List<string[]>> sheets, bool numericCounts=false)
+        {
             using (var zip = new ZipArchive(output, ZipArchiveMode.Create, true))
             {
                 Part(zip, "_rels/.rels", RelRoot + "<Relationship Id='rId1' Type='" + Relations + "/officeDocument' Target='xl/workbook.xml'/></Relationships>");
@@ -87,7 +92,10 @@ namespace GPOCasebook
                     using (var w = XmlWriter.Create(stream))
                     {
                         w.WriteStartElement("worksheet", Sheet);
-                        w.WriteRaw("<sheetViews><sheetView workbookViewId='0'><pane ySplit='1' topLeftCell='A2' activePane='bottomLeft' state='frozen'/></sheetView></sheetViews><cols><col min='1' max='1' width='38' customWidth='1'/><col min='2' max='3' width='32' customWidth='1'/><col min='4' max='5' width='52' customWidth='1'/></cols>");
+                        var rtl = numericCounts && L.Direction == System.Windows.FlowDirection.RightToLeft;
+                        w.WriteRaw("<sheetViews><sheetView workbookViewId='0'"+(rtl?" rightToLeft='1'":"")+"><pane ySplit='1' topLeftCell='A2' activePane='bottomLeft' state='frozen'/></sheetView></sheetViews>");
+                        w.WriteRaw(numericCounts ? "<cols><col min='1' max='4' width='23' customWidth='1'/></cols>" :
+                            "<cols><col min='1' max='1' width='38' customWidth='1'/><col min='2' max='3' width='32' customWidth='1'/><col min='4' max='5' width='52' customWidth='1'/></cols>");
                         w.WriteStartElement("sheetData", Sheet);
                         foreach (var row in sheet.Value)
                         {
@@ -95,10 +103,18 @@ namespace GPOCasebook
                             foreach (string value in row)
                             {
                                 w.WriteStartElement("c", Sheet);
-                                w.WriteAttributeString("t","inlineStr");
-                                w.WriteStartElement("is", Sheet);
-                                w.WriteElementString("t", Sheet, Clean(value));
-                                w.WriteEndElement();
+                                int n;
+                                if (numericCounts && Int32.TryParse(value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out n))
+                                {
+                                    w.WriteElementString("v", Sheet, n.ToString(CultureInfo.InvariantCulture));
+                                }
+                                else
+                                {
+                                    w.WriteAttributeString("t","inlineStr");
+                                    w.WriteStartElement("is", Sheet);
+                                    w.WriteElementString("t", Sheet, Clean(value));
+                                    w.WriteEndElement();
+                                }
                                 w.WriteEndElement();
                             }
                             w.WriteEndElement();
@@ -163,7 +179,10 @@ namespace GPOCasebook
             line(42,90,11,"Policy records   " + data.Policies.Count + "        /        Collection notes   " + data.Notes.Count);
             line(42,65,10,"N/A means no matched start and completion. Counts apply only to the evidence supplied.");
             line(42,45,10,"Names, paths, original messages and case notes are omitted.");
-            string content = b.ToString();
+            WritePdf(stream,b.ToString());
+        }
+        private static void WritePdf(Stream stream, string content)
+        {
             Action<string> write = text => { var bytes = Encoding.ASCII.GetBytes(text); stream.Write(bytes,0,bytes.Length); };
             write("%PDF-1.4\n");
             var offsets = new List<long>();

@@ -1,6 +1,6 @@
 # AFRF GPOCasebook privacy policy
 
-Updated December 14, 2026.
+Updated December 29, 2026.
 
 GPOCasebook is a Windows desktop application published by Alireza Foroughifar. It helps you investigate Windows Group Policy by reading evidence you select or are authorized to access. This policy describes the information the app handles during normal use.
 
@@ -24,6 +24,10 @@ Depending on the actions you choose, evidence can include:
 The app does not require an account and sends no publisher telemetry during routine use. Windows and Microsoft services may process data according to their own settings when you use them.
 
 ## Sharing
+
+Event patterns groups existing evidence in memory. Export totals creates a local HTML file with fixed labels and group counts for the selected filters. Event identifiers, original text and filter values are excluded. Review a narrowly filtered report before sharing, since its totals may still describe a single event group.
+
+Share counts works locally. Its report contains fixed labels, error and warning counts for the two selected captures, and their differences where available. It excludes event text, identifiers, dates, paths, computer and policy names, and notes. You choose where to save it and whether to share it.
 
 Review notes and case status are stored in plain text under the local archive’s Reviews folder. They are excluded from the generated reports. Keep that folder private. Removing a capture file does not remove its separate notes. Language and theme preferences are stored locally. External links in About open in your browser when selected.
 

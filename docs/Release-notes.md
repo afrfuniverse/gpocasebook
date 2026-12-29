@@ -1,3 +1,15 @@
+# AFRF GPOCasebook 0.5.0
+
+- Compare errors and warnings by event ID, severity and channel. Filter by occurrence, event ID or severity and select a row to read a hint.
+- Identify channels missing from either capture. Counts and changes remain unknown where evidence is missing.
+- Export visible group totals to local HTML with no event IDs, recorded text or search terms.
+- Use the new view in five languages, including Persian and Arabic layouts, in both themes. Existing capture formats and Store identity are unchanged.
+
+# AFRF GPOCasebook 0.4.0
+
+- Preview and export before-and-after event counts to PDF, Excel and offline HTML.
+- Find the AFRF Universe website and social links in About.
+
 # AFRF GPOCasebook 0.3.0
 
 - Adds a demo with synthetic events and a paired comparison.

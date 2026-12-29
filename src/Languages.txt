@@ -165,3 +165,30 @@ Opening saved capture…|در حال باز کردن گزارش…|Kayıt açıl
 Reading the selected evidence…|در حال خواندن فایل‌ها…|Dosyalar okunuyor…|Чтение файлов…|جارٍ قراءة الملفات…
 Saving capture to the archive…|ذخیره در بایگانی…|Arşive kaydediliyor…|Сохранение в архив…|جارٍ الحفظ في الأرشيف…
 Reading Windows Group Policy evidence…|در حال خواندن سیاست‌های ویندوز…|İlke verileri okunuyor…|Чтение данных политик…|جارٍ قراءة بيانات السياسات…
+
+Developed by Alireza Foroughifar · MIT License|توسعه‌دهنده علیرضا فروغی‌فر · مجوز MIT|Geliştiren Alireza Foroughifar · MIT Lisansı|Разработчик Алиреза Форугхифар · Лицензия MIT|المطوّر علي رضا فروغي فر · رخصة MIT
+Share counts|اشتراک تعداد رویدادها|Sayıları paylaş|Поделиться сводкой|مشاركة الأعداد
+Counts report saved|گزارش تعداد رویدادها ذخیره شد|Olay sayıları raporu kaydedildi|Сводка сохранена|تم حفظ تقرير أعداد الأحداث
+Event counts|تعداد رویدادها|Olay sayıları|Количество событий|أعداد الأحداث
+Severity|شدت|Önem derecesi|Уровень|درجة الخطورة
+No data|بدون داده|Veri yok|Нет данных|لا توجد بيانات
+Only error and warning counts from the two selected captures are included.|این گزارش فقط شامل تعداد خطاها و هشدارهای دو ثبت انتخاب‌شده است.|Bu rapor yalnızca seçilen iki kayıttaki hata ve uyarı sayılarını içerir.|В отчёт входит только количество ошибок и предупреждений в двух выбранных снимках.|يتضمن التقرير عدد الأخطاء والتحذيرات فقط في اللقطتين المحددتين.
+No data means there were no events to count. It does not mean zero errors.|«بدون داده» یعنی رویدادی برای شمارش وجود نداشت. نمی‌توان نتیجه گرفت که تعداد خطاها صفر بوده است.|«Veri yok» sayılacak olay bulunmadığını belirtir. Hata sayısının sıfır olduğu anlamına gelmez.|«Нет данных» означает, что не было событий для подсчёта. Это не означает, что ошибок не было.|تعني «لا توجد بيانات» أنه لم تتوفر أحداث للعدّ. وهذا لا يعني أن عدد الأخطاء يساوي صفرًا.
+Event patterns|الگوهای رویداد|Olay örüntüleri|Группы событий|أنماط الأحداث
+Only after|فقط در گزارش دوم|Yalnızca sonra|Только после|بعد فقط
+Only before|فقط در گزارش اول|Yalnızca önce|Только до|قبل فقط
+In both|در هر دو گزارش|Her ikisinde|В обоих|في كليهما
+Coverage gap|دادهٔ ناکافی|Eksik veri|Неполные данные|بيانات ناقصة
+All patterns|همهٔ الگوها|Tüm örüntüler|Все группы|كل الأنماط
+Event ID|شناسهٔ رویداد|Olay kimliği|Код события|معرّف الحدث
+Channel|کانال|Kanal|Канал|القناة
+All severities|همهٔ سطوح|Tüm düzeyler|Все уровни|جميع المستويات
+Clear filters|پاک کردن فیلترها|Filtreleri temizle|Сбросить фильтры|مسح عوامل التصفية
+Selected|انتخاب‌شده|Seçildi|Выбрано|محدد
+Export totals|خروجی آمار کلی|Toplamları aktar|Выгрузить итоги|تصدير الإجماليات
+Choose an HTML file.|یک فایل HTML انتخاب کنید.|Bir HTML dosyası seçin.|Выберите файл HTML.|اختر ملف HTML.
+No patterns match these filters.|هیچ الگویی با این فیلترها پیدا نشد.|Filtrelerle eşleşen örüntü yok.|Нет групп с такими фильтрами.|لا توجد أنماط تطابق عوامل التصفية هذه.
+Errors and warnings grouped by event ID, severity and channel. Each row is one pattern.|خطاها و هشدارها بر اساس شناسهٔ رویداد، شدت و کانال گروه‌بندی می‌شوند. هر ردیف یک الگوست.|Hatalar ve uyarılar olay kimliği, önem derecesi ve kanala göre gruplanır. Her satır bir örüntüdür.|Ошибки и предупреждения сгруппированы по коду события, уровню и каналу. Каждая строка представляет одну группу.|تُجمّع الأخطاء والتحذيرات حسب معرّف الحدث ودرجة الخطورة والقناة. يمثّل كل صف نمطًا واحدًا.
+A missing channel means there is no count for that side. Different collection periods can change the results.|اگر داده‌ای از یک کانال ثبت نشده باشد، تعداد آن در آن گزارش نامشخص است. تفاوت بازهٔ زمانی می‌تواند نتیجه را تغییر دهد.|Bir kanalda veri yoksa o taraftaki sayı bilinmez. Farklı toplama dönemleri sonuçları değiştirebilir.|Если данных по каналу нет, число событий для него неизвестно. Разные периоды сбора могут повлиять на результат.|إذا غابت بيانات قناة ما فعدد أحداثها في ذلك التقرير غير معلوم. قد تختلف النتائج باختلاف فترات الجمع.
+The report counts visible groups by status and severity. It contains no event IDs or recorded text.|گزارش فقط تعداد گروه‌های قابل مشاهده را به تفکیک وضعیت و شدت نشان می‌دهد. شناسه و متن رویدادها در آن نیست.|Rapor görünen grupları durum ve önem derecesine göre sayar. Olay kimliklerini ve kayıt metinlerini içermez.|Отчёт содержит число видимых групп по состоянию и уровню. Коды событий и текст записей не включаются.|يُحصي التقرير المجموعات الظاهرة حسب الحالة ودرجة الخطورة. ولا يتضمن معرّفات الأحداث أو النصوص المسجّلة.
+In Compare, open Event patterns. Filter by event ID, severity or occurrence. Select a row for a hint. Only before means the event was absent from the second capture, not that a repair is proven.|در بخش مقایسه، «الگوهای رویداد» را باز کنید. بر اساس شناسه، شدت یا وضعیت فیلتر کنید. با انتخاب ردیف، راهنمای بررسی آن را می‌بینید. «فقط در گزارش اول» یعنی رویداد در گزارش دوم دیده نشده و به‌تنهایی رفع مشکل را ثابت نمی‌کند.|Karşılaştır bölümünde Olay örüntüleri’ni açın. Kimlik, önem derecesi veya duruma göre filtreleyin. İpucu için bir satır seçin. Yalnızca önce, olayın ikinci kayıtta görülmediğini gösterir. Sorunun giderildiğini kanıtlamaz.|В разделе сравнения откройте «Группы событий». Отберите их по коду, уровню или статусу. Выберите строку для подсказки. «Только до» означает отсутствие события во втором снимке. Этого недостаточно, чтобы подтвердить исправление.|افتح «أنماط الأحداث» في قسم المقارنة. صفّ النتائج حسب المعرّف أو درجة الخطورة أو الحالة. اختر صفًا لعرض تلميح. تعني عبارة «قبل فقط» غياب الحدث في اللقطة الثانية، ولا تُثبت حلّ المشكلة.

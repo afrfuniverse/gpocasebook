@@ -29,9 +29,13 @@ require access to the selected Active Directory and Windows log sources.
 - Local case notes, status tracking and a demo with synthetic evidence
 - Light and dark themes with English, Persian, Turkish, Russian and Arabic workspace options
 
-## What’s new in 0.3.0
+## What’s new in 0.5.0
 
-Open a demo, select an error to see its event, and compare reported policies and settings across two captures. Track case progress by computer and export shareable summaries.
+Compare Group Policy errors and warnings across two captures in Event patterns. Filter by event ID, severity or occurrence to see what appeared in one capture or both. Missing channel data is marked separately. Export a local HTML report of visible group totals without event IDs or recorded text.
+
+## What’s new in 0.4.0
+
+Compare two captures and preview just the error and warning totals. Save the difference as a one-page PDF, an Excel table or offline HTML. Captures without events show “No data”. Find AFRF Universe links in About.
 
 ## Listing settings
 
@@ -47,6 +51,8 @@ Support URL
 https://github.com/afrfuniverse/gpocasebook/issues
 
 ## Screenshot captions
+
+- `patterns-en.png` shows how incomplete channel coverage is distinguished from a zero count.
 
 - `timeline.png` shows the recorded Windows event associated with a sample LocalGPO error.
 - `comparison.png` shows a before-and-after capture comparison.

@@ -1,4 +1,4 @@
-AFRF GPOCasebook 0.3.0
+AFRF GPOCasebook 0.5.0
 Open demo loads a synthetic pair in memory. Compare shows the two example captures together. No data is saved until you choose to archive a capture.
 
 Overview shows recorded errors and warnings. Click a finding to open the corresponding event. The chart shows up to eight longest matched runs, and the assistant shows up to ten event IDs. Missing endpoints appear as a dash.
@@ -13,8 +13,18 @@ Review this computer
 Import another computer's evidence
 Select Import files and choose EVTX exports or Windows event XML. You can also add a gpresult /x XML report. Give the capture a name and select Open capture.
 
+Event patterns
+In Compare, select Event patterns. The cards count groups of errors or warnings with the same event ID, channel and severity. Select a card to filter the table. Enter an event ID or narrow the list by severity. The row counts show how many times the event occurred in each capture. Select a row for a troubleshooting hint.
+
+Only after, In both and Only before describe these two captures. Check the source computers, capture dates and observation periods before inferring a change. If a channel has no events in one capture, Coverage gap appears and no difference is calculated. In the demo, event 1096 has no System channel evidence in the second capture.
+
+Export totals saves an offline HTML summary of visible groups by status and severity. It omits IDs, search terms and original evidence. Share counts on the Compare tab still counts individual occurrences across the full captures.
+
 Save, compare and export
 Use Save to archive to keep a capture. Find saved captures by name, computer or date. In Compare, choose the earlier and later capture. Review the latest User and Computer outcomes and the RSoP observations. Export report offers HTML, Excel and a one-page PDF. HTML and Excel default to a shareable summary. The PDF always omits details. Choose Include original messages, paths and policy names for an internal report.
+
+Share counts
+Select two different captures in Compare and choose Share counts. Preview totals for errors and warnings across each capture and the change from Before to After. No data means the capture has no events to count, so its difference is unavailable. Save as PDF, Excel or HTML. The app does not send the file anywhere.
 
 Scan computers in a domain
 1. Select Domain scan. Use the current Windows account or select Use another Windows account and enter the password in the Windows Run as prompt.

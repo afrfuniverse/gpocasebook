@@ -50,11 +50,30 @@ namespace GPOCasebook
             ((TabControl)workbench.View.FindName("Tabs")).SelectedIndex = 3;
             RenderWindow(workbench.View, (FrameworkElement)workbench.View.Content, destination, "comparison.png", 1600, 900);
 
-            foreach (var locale in new[] { 1, 2, 3, 4 })
+            foreach (var locale in new[] { 0, 1, 2, 3, 4 })
             {
                 L.Index = locale;
                 L.Light = locale == 1 || locale == 3;
                 var localized = new Workbench(archive);
+                var name = new[]{"en","fa","tr","ru","ar"}[locale];
+                var summary = ComparisonSummary.Create(before,after);
+                foreach (var extension in new[]{".xlsx",".pdf",".html"})
+                    PortableReports.SaveCounts(Path.Combine(destination,"counts-"+name+extension),summary);
+                foreach (var view in new[]{localized.CreateCountsDialog(summary),localized.CreateDocumentationDialog(true)})
+                {
+                    var box=(FrameworkElement)view.Content;
+                    view.Content=null;
+                    var outer=new Border{Child=box,Background=view.Background,FlowDirection=L.Direction};
+                    view.Content=outer;
+                    int width=(int)view.Width-16;
+                    outer.Measure(new Size(width,Double.PositiveInfinity));
+                    RenderWindow(view,outer,destination,(view.Title==L.T("Share counts")?"counts-":"about-")+name+".png",width,(int)Math.Ceiling(outer.DesiredSize.Height));
+                }
+                var patterns=localized.CreatePatternDialog(before,after);
+                RenderWindow(patterns,(FrameworkElement)patterns.Content,destination,"patterns-"+name+".png",1024,664);
+                var monitor=EventPattern.Build(before,after);
+                new PatternTotals(monitor).Save(Path.Combine(destination,"patterns-"+name+".html"));
+                if(locale==0)continue;
                 localized.Show(before);
                 var content = (FrameworkElement)localized.View.Content;
                 content.FlowDirection = L.Direction;

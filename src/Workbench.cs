@@ -118,6 +118,8 @@ namespace GPOCasebook
             At<Button>("ImportButton").Click += async (sender, e) => await Import();
             At<Button>("ArchiveButton").Click += async (sender, e) => await SaveCase();
             At<Button>("ExportButton").Click += async (sender, e) => await Export();
+            At<Button>("EventPatterns").Click += (sender,e) => OpenPatterns();
+            At<Button>("ShareCounts").Click += async (sender, e) => await ShareCounts();
             At<Button>("OpenArchiveButton").Click += async (sender, e) => await Run("Opening archive folder…", () =>
             {
                 Directory.CreateDirectory(archive.FolderPath);
@@ -191,41 +193,13 @@ namespace GPOCasebook
                 Text = about ? "AFRF GPOCasebook " + Assembly.GetExecutingAssembly().GetName().Version.ToString(3) : T("Review Group Policy evidence"),
                 FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8)
             });
-            if (about)
-            {
-                form.Children.Add(new TextBlock
-                {
-                    Text = T("Developed by Alireza Foroughifar · MIT License"),
-                    Foreground = Muted, Margin = new Thickness(0, 0, 0, 10)
-                });
-                var link = new Button { Content = T("GitHub"), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 11) };
-                link.Click += (sender, e) =>
-                {
-                    try { Process.Start(new ProcessStartInfo(ProjectUrl) { UseShellExecute = true }); }
-                    catch (Exception error) { MessageBox.Show(dialog, error.Message, "Open GitHub"); }
-                };
-                var links = new WrapPanel();
-                links.Children.Add(link);
-                foreach (var pair in new Dictionary<string, string> {
-                    {"LinkedIn","https://www.linkedin.com/in/alireza-foroughifar/"},
-                    {"Instagram","https://www.instagram.com/alirezafrf/"}, {"Facebook","https://www.facebook.com/Alirezafrf/"},
-                    {"X","https://x.com/AlirezaFRF"}, {"Threads","https://www.threads.com/@alirezafrf"} })
-                {
-                    var social = new Button { Content = pair.Key, Margin = new Thickness(4,0,0,11) };
-                    social.Click += (sender, e) => {
-                        try { Process.Start(new ProcessStartInfo(pair.Value) { UseShellExecute = true }); }
-                        catch (Exception ex) { MessageBox.Show(dialog, ex.Message, pair.Key); }
-                    };
-                    links.Children.Add(social);
-                }
-                form.Children.Add(links);
-            }
+            if (about) AddBrandLinks(dialog, form);
             var text = new TextBox
             {
-                Text = about ? ResourceText("LICENSE.txt") : T("Quick guide") + "\n\n" + ResourceText("Help.txt"), IsReadOnly = true,
+                Text = about ? ResourceText("LICENSE.txt") : T("Quick guide") + "\n\n" + T(PatternHelp) + "\n\n" + ResourceText("Help.txt"), IsReadOnly = true,
                 TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                Height = Math.Max(235, Math.Min(about ? 385 : 520, SystemParameters.WorkArea.Height - 230)),
-                FontFamily = new FontFamily(about ? "Consolas" : "Segoe UI"), Padding = new Thickness(11)
+                Height = Math.Max(135, Math.Min(about ? 325 : 520, SystemParameters.WorkArea.Height - (about ? 392 : 230))),
+                FlowDirection = FlowDirection.LeftToRight, FontFamily = new FontFamily(about ? "Consolas" : "Segoe UI"), Padding = new Thickness(11)
             };
             form.Children.Add(text);
             var close = new Button
@@ -321,8 +295,16 @@ namespace GPOCasebook
         {
             var item = current;
             if (item == null) return;
-            var dialog = Dialog(T("Export report"), 465);
+            var dialog = Dialog(T("Export report"), 510);
             var form = (StackPanel)dialog.Content;
+            bool share = false;
+            if (CanShare)
+            {
+                var button = new Button { Content = T("Share counts"), Foreground = Success, HorizontalAlignment = HorizontalAlignment.Left };
+                button.Click += (sender, e) => { share = true; dialog.DialogResult = false; };
+                form.Children.Add(button);
+                form.Children.Add(new TextBlock { Text = T(ComparisonSummary.Scope), TextWrapping = TextWrapping.Wrap, Foreground = Muted, Margin = new Thickness(0,6,0,14) });
+            }
             form.Children.Add(new TextBlock { Text = T("PDF always contains a one-page summary. Details apply to HTML and Excel only."),
                 Foreground = Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) });
             var details = new CheckBox { Content = T("Include original messages, paths and policy names"), Foreground = BrushOf("#E9EFF8") };
@@ -333,7 +315,7 @@ namespace GPOCasebook
                 IsEnabled = before != null && after != null, Foreground = BrushOf("#E9EFF8"), Margin = new Thickness(0, 8, 0, 0) };
             form.Children.Add(comparison);
             AddDialogButtons(dialog, new Button { Content = T("Choose save location"), IsDefault = true });
-            if (dialog.ShowDialog() != true) return;
+            if (dialog.ShowDialog() != true) { if (share) await ShareCounts(); return; }
             var picker = new SaveFileDialog { AddExtension = true, Filter = "HTML (*.html)|*.html|Excel (*.xlsx)|*.xlsx|PDF (*.pdf)|*.pdf",
                 FileName = "AFRF-GPOCasebook-" + item.CapturedUtc.Substring(0, 10) };
             if (picker.ShowDialog(View) != true) return;
@@ -503,6 +485,7 @@ namespace GPOCasebook
                 ShowComparison(null, null);
                 return;
             }
+            ShowComparison(null,null);
             await Run("Comparing captures…", async () =>
             {
                 ShowComparison(await Task.Run(() => Resolve(left.Id)), await Task.Run(() => Resolve(right.Id)));
@@ -521,6 +504,7 @@ namespace GPOCasebook
         {
             comparedBefore = before;
             comparedAfter = after;
+            At<Button>("EventPatterns").IsEnabled = At<Button>("ShareCounts").IsEnabled = CanShare;
             comparisons = null;
             if (before == null || after == null)
             {
@@ -543,6 +527,7 @@ namespace GPOCasebook
                 At<Button>(name).IsEnabled = !busy;
             At<ListBox>("ArchiveList").IsEnabled = !busy;
             At<Button>("Demo").IsEnabled = !busy;
+            At<Button>("EventPatterns").IsEnabled = At<Button>("ShareCounts").IsEnabled = CanShare;
             At<Button>("Theme").IsEnabled = !busy;
             At<ComboBox>("Language").IsEnabled = !busy;
             At<ComboBox>("BeforePicker").IsEnabled = !busy && current != null;

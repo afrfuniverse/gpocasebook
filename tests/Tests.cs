@@ -8,7 +8,7 @@ using System.Xml;
 
 namespace GPOCasebook
 {
-    internal static class Tests
+    internal static partial class Tests
     {
         private static int passed;
         private static readonly string Root = Path.Combine(Path.GetTempPath(), "GPOCasebook-tests-" + Guid.NewGuid().ToString("N"));
@@ -122,6 +122,43 @@ namespace GPOCasebook
                     string xml = WorkbookXml(details);
                     Require(xml.Contains("=PRIVATE_TEST") && xml.Contains("inlineStr") && !xml.Contains("<f>"),"Unexpected cell type");
                 });
+                Test("Count reports contain only numeric totals and fixed labels", () => {
+                    var a = Examples.Sample(false);
+                    var b = Examples.Sample(true);
+                    a.Title = a.TargetComputer = b.Source = a.Policies[0].Name = b.Events[0].Message = "PRIVATE_MARKER";
+                    b.Notes.Add("PRIVATE_MARKER");
+                    var counts = ComparisonSummary.Create(a,b);
+                    var rows = counts.Rows();
+                    Require(rows.Count==3 && rows.All(r => r.Length==4) && rows[1].SequenceEqual(new[]{"Errors","2","0","-2"}), "Unexpected totals");
+                    Require(ComparisonSummary.Create(b,a).Rows()[1][3]=="+2","Reverse comparison");
+                    b.Events.Clear();
+                    Require(counts.Rows()[1][2]=="0", "Mutable result");
+                    foreach (var ext in new[]{".pdf",".html",".xlsx"}) {
+                        var path=Path.Combine(Root,"counts"+ext);
+                        PortableReports.SaveCounts(path,counts);
+                        var data=ext==".xlsx" ? WorkbookXml(path) : File.ReadAllText(path);
+                        Require(!data.Contains("PRIVATE_MARKER") && !data.Contains("LAB-WIN11") && !data.Contains(a.Id.ToString()),"Leaked information in "+ext);
+                        Require(data.Contains(ext==".pdf"?"(-2)":ext==".html"?">-2<":"<v>-2</v>"), "Missing delta in "+ext);
+                        if(ext==".xlsx") Require(!data.Contains("<f>") && !data.Contains("sheet2.xml") && data.Contains("<v>2</v>"),"Expected one sheet with numeric cells");
+                    }
+                });
+                Test("Empty evidence is distinct from zero and invalid selections cannot be shared", () => {
+                    var missing=CaseData.Create("Empty","Synthetic");
+                    var a=Examples.Sample(false);
+                    var rows=ComparisonSummary.Create(missing,a).Rows();
+                    Require(rows.Skip(1).All(r=>r[1]=="No data" && r[3]=="No data"), "Fabricated count");
+                    foreach (var b in new[]{null,a}) {
+                        try { ComparisonSummary.Create(a,b); throw new Exception("Invalid pair accepted"); }
+                        catch (InvalidDataException) {}
+                    }
+                    var w=new Workbench(new Archive(Root));
+                    var button=(System.Windows.Controls.Button)w.View.FindName("ShareCounts");
+                    Require(!button.IsEnabled,"No pair");
+                    w.ShowComparison(a,missing);
+                    Require(button.IsEnabled,"Pair selected");
+                    w.ShowComparison(null,null);
+                    Require(!button.IsEnabled,"Stale pair");
+                });
                 Test("Demo opens paired evidence without touching the archive", () => {
                     var path = Path.Combine(Root, "EmptyDemo");
                     var w = new Workbench(new Archive(path));
@@ -142,9 +179,16 @@ namespace GPOCasebook
                         Require((L.Index==0)==(L.T("Overview")=="Overview"), "Missing translation");
                         Require(((System.Windows.Controls.ItemsControl)w.View.FindName("Findings")).Items.Count==2,"Assistant findings");
                         w.CreateDocumentationDialog(true);
+                        var counts=ComparisonSummary.Create(Examples.Sample(false),Examples.Sample(true));
+                        var preview=w.CreateCountsDialog(counts);
+                        Require(preview.FlowDirection==L.Direction && (L.Index==0)==(preview.Title=="Share counts"),"Preview language");
+                        foreach(var text in new[]{ComparisonSummary.Title,ComparisonSummary.Note,ComparisonSummary.Scope,"No data","Severity","Counts report saved"})
+                            Require((L.Index==0)==(L.T(text)==text), "Missing translation for "+text);
+                        System.Threading.Tasks.Task.Run(() => PortableReports.SaveCounts(Path.Combine(Root,"preview"+i+".pdf"),counts)).GetAwaiter().GetResult();
                     }
                     L.Index=0; L.Light=false;
                 });
+                PatternTests();
                 Console.WriteLine("{0} tests passed.", passed);
                 return 0;
             }
